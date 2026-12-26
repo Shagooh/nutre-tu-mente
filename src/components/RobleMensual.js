@@ -1,11 +1,11 @@
 import { useTrato } from '../useTrato';
-import { memo, useEffect, useMemo, useState } from 'react';
-import { AppState, Pressable, View } from 'react-native';
+import { memo, useMemo, useState } from 'react';
+import { Pressable, View } from 'react-native';
 import { Text } from './Letra';
 import Svg, { G, Path, Ellipse, Text as SvgText } from 'react-native-svg';
 import { Oak } from '../../roble/OakScene';
 import { proyectarRoble } from '../roble-mensual';
-import { relojBosque } from '../reloj-bosque';
+import { useHoyBosque } from '../useHoyBosque';
 import { diaDelBosque } from '../contrato-bosque';
 import { ANIMOS, NECESIDADES } from '../content';
 import { EMOCIONES_CHECKIN, NECESIDADES_CHECKIN, INTENSIDADES_CHECKIN } from '../content/checkin';
@@ -19,21 +19,15 @@ import CuidadoCheckin from './CuidadoCheckin';
 function Grupo({ onClick, style, 'data-day': dia, ...props }) {
   return <G {...props} onPress={onClick} />;
 }
-const elementos = { Svg, Group: Grupo, Path, Ellipse, Title: () => null };
+export const elementos = { Svg, Group: Grupo, Path, Ellipse, Title: () => null };
 const vacios = [];
 
 function RobleMensual({ bosqueId, checkins = vacios, grande, archivo = false, onAbrirCuidado }) {
   const t = useTrato();
-  const [hoy, setHoy] = useState(() => relojBosque.hoy());
+  const hoy = useHoyBosque();
   const [consultando, setConsultando] = useState(archivo);
   const [mesElegido, setMesElegido] = useState(null);
   const [fechaElegida, setFechaElegida] = useState(null);
-  useEffect(() => {
-    const refrescar = () => setHoy(relojBosque.hoy());
-    const timer = setInterval(refrescar, 60000);
-    const sub = AppState.addEventListener('change', (estado) => { if (estado === 'active') refrescar(); });
-    return () => { clearInterval(timer); sub.remove(); };
-  }, []);
   const mes = consultando && mesElegido ? mesElegido : hoy.slice(0, 7);
   const roble = useMemo(() => proyectarRoble(bosqueId, checkins, mes + '-01'), [bosqueId, checkins, mes]);
   const meses = useMemo(() => [...new Set([hoy.slice(0, 7), ...checkins.map(diaDelBosque).filter(Boolean).map((d) => d.slice(0, 7))])].sort().reverse(), [hoy, checkins]);

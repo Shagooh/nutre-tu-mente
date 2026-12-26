@@ -216,7 +216,7 @@ test('Inicio abre check-in, atrás vuelve al origen y Perfil conserva el acceso 
   renderRouter(rutas, { initialUrl: '/' });
   expect(screen).toHavePathname('/');
   for (const nombre of ['Inicio', 'Herramientas', 'Aprende', 'Perfil']) expect(screen.getByLabelText(nombre)).toBeTruthy();
-  fireEvent.press(screen.getByText('Hacer mi check-in'));
+  fireEvent.press(screen.getByText('¿Cómo estás hoy?'));
   expect(screen).toHavePathname('/check-in');
   fireEvent.press(screen.getByText('‹ Cerrar'));
   expect(screen).toHavePathname('/');
