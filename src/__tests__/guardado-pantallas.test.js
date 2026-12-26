@@ -2,7 +2,7 @@ import React from 'react';
 import { act, create } from 'react-test-renderer';
 import CheckIn from '../screens/CheckIn';
 import MeCuesta from '../screens/MeCuesta';
-import { Boton, Chip, Escala, Opcion } from '../components/ui';
+import { Boton, Escala, Opcion } from '../components/ui';
 jest.mock('react-native/Libraries/Components/Keyboard/KeyboardAvoidingView', () => ({ __esModule: true, default: require('react-native').View }));
 // La primera carga del renderer nativo en Windows puede superar cinco segundos.
 jest.setTimeout(15000);
@@ -12,9 +12,10 @@ test('check-in espera disco; un rechazo conserva formulario y permite reintentar
   const guardar = jest.fn(() => new Promise((_, reject) => { rechazar = reject; }));
   let tree;
   await act(async () => { tree = create(<CheckIn onGuardar={guardar} onCerrar={jest.fn()} />); });
-  await act(async () => { tree.root.findAllByProps({ accessibilityLabel: 'En calma' })[0].props.onPress(); });
-  await act(async () => tree.root.findAllByType(Chip).find((c) => c.props.texto === 'poco').props.onPress());
-  await act(async () => tree.root.findAllByType(Chip).find((c) => c.props.texto === 'Descansar').props.onPress());
+  const elegir = async (texto) => act(async () => tree.root.findByProps({ accessibilityRole: 'radio', accessibilityLabel: texto }).props.onPress());
+  const seguir = async () => act(async () => tree.root.findAllByType(Boton).find((x) => x.props.titulo === 'Siguiente').props.onPress());
+  await elegir('En calma'); await elegir('poco'); await seguir();
+  await elegir('Descansar'); await seguir();
   let promesa;
   await act(async () => {
     const enviar = tree.root.findAllByType(Boton).find((x) => x.props.titulo === 'Guardar').props.onPress;

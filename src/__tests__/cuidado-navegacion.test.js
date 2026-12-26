@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { cuidadoDisponible } from '../cuidado-disponible';
 import { abrirFlujo, destinoNotificacion, volver } from '../navegacion';
 import CheckIn from '../screens/CheckIn';
-import { Boton, Chip } from '../components/ui';
+import { Boton } from '../components/ui';
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn(), replace: jest.fn(), canGoBack: jest.fn() } }));
 jest.mock('react-native/Libraries/Components/Keyboard/KeyboardAvoidingView', () => ({ __esModule: true, default: require('react-native').View }));
@@ -45,10 +45,10 @@ test('después de guardar ofrece ayuda para intensidad mucho y conserva el cierr
   const abrir = jest.fn();
   let vista;
   await act(async () => { vista = create(<CheckIn onGuardar={jest.fn(async () => {})} onCerrar={jest.fn()} onAbrirCuidado={abrir} />); });
-  await act(async () => vista.root.findByProps({ accessibilityLabel: 'Con ansiedad' }).props.onPress());
-  for (const texto of ['mucho', 'Comer']) {
-    await act(async () => vista.root.findAllByType(Chip).find((c) => c.props.texto === texto).props.onPress());
-  }
+  const elegir = async (texto) => act(async () => vista.root.findByProps({ accessibilityRole: 'radio', accessibilityLabel: texto }).props.onPress());
+  const seguir = async () => act(async () => vista.root.findAllByType(Boton).find((b) => b.props.titulo === 'Siguiente').props.onPress());
+  await elegir('Con ansiedad'); await elegir('mucho'); await seguir();
+  await elegir('Comer'); await seguir();
   await act(async () => vista.root.findAllByType(Boton).find((b) => b.props.titulo === 'Guardar').props.onPress());
   await act(async () => vista.root.findAllByType(Boton).find((b) => b.props.titulo === 'Me está costando').props.onPress());
   expect(abrir).toHaveBeenCalledWith('/me-esta-costando');

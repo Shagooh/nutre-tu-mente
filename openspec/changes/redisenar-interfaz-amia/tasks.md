@@ -13,11 +13,11 @@ Cada tarea técnica dura como máximo dos horas. No empezar antes de aprobar est
 - [x] 1.8 Ejecutar lint, typecheck y `npm test`.
 
 ## 2. Inicio y check-in (segundo Pull Request)
-- [ ] 2.1 [MARCA] Registrar la decisión sobre el abrazo.
+- [x] 2.1 [MARCA] Registrar la decisión sobre el abrazo: aprobado por el equipo de producto el 25-12-2026.
 - [ ] 2.2 [EQUIPO CLÍNICO] Registrar la revisión de los iconos de emociones; mantener el aviso de provisional mientras falte.
-- [ ] 2.3 Reordenar Inicio con el botón circular visible en la primera pantalla y conservar los avisos condicionales; añadir el botón flotante al deslizar.
-- [ ] 2.4 Dividir el check-in en tres pasos con la respuesta de cuidado en el tercero y adaptar sus pruebas, sin cambiar el registro guardado.
-- [ ] 2.5 Probar vuelta atrás, error de guardado y botón Atrás de Android.
+- [x] 2.3 Reordenar Inicio con el botón circular visible en la primera pantalla y conservar los avisos condicionales; añadir el botón flotante al deslizar.
+- [x] 2.4 Dividir el check-in en tres pasos con la respuesta de cuidado en el tercero y adaptar sus pruebas, sin cambiar el registro guardado.
+- [x] 2.5 Probar vuelta atrás, error de guardado y botón Atrás de Android.
 
 ## 3. Bosque y progreso (tercer Pull Request)
 - [ ] 3.1 Separar árbol, días, resumen y leyenda de `RobleMensual`.

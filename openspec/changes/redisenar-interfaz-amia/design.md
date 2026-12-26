@@ -29,4 +29,4 @@ Non-Goals: cambiar datos, contenido clínico, rutas o reglas del árbol.
 ## Open Questions
 - [PRODUCTO] ¿Se confirma "Me está costando" antes que el árbol en Inicio?
 - [EQUIPO CLÍNICO] ¿Aprueban los diez iconos de emociones?
-- [MARCA] ¿Se aprueba el abrazo como dibujo de Inicio?
+- Resuelta el 25-12-2026: el abrazo queda aprobado como dibujo de Inicio.

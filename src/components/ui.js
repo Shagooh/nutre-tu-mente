@@ -1,6 +1,7 @@
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from './Letra';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Icono from './Icono';
 import { TITULO } from '../letra';
 import { color, radio, sombra } from '../theme';
 
@@ -35,7 +36,21 @@ export function Tarjeta({ children, style, tono, flota }) {
   return <View style={[s.tarjeta, tono === 'cielo' && s.cielo, flota && s.flota, style]}>{children}</View>;
 }
 
-export function Boton({ titulo, onPress, variante = 'primario', disabled, style }) {
+// Acceso secundario: una línea que abre otra pantalla.
+export function Fila({ titulo, detalle, imagen, onPress }) {
+  return (
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [s.fila, pressed && { opacity: 0.7 }]}>
+      {imagen}
+      <View style={s.filaTextos}>
+        <Text style={s.filaTitulo}>{titulo}</Text>
+        {detalle ? <Text style={s.filaDetalle}>{detalle}</Text> : null}
+      </View>
+      <Icono nombre="avanzar" size={20} />
+    </Pressable>
+  );
+}
+
+export function Boton({ titulo, onPress, variante = 'primario', disabled, focusable, style }) {
   // 'apoyo' es solo para "Me está costando".
   const fondo = disabled && variante !== 'texto' ? color.inactivo
     : { primario: color.accion, apoyo: color.apoyo, suave: color.tarjeta, texto: 'transparent' }[variante];
@@ -45,6 +60,7 @@ export function Boton({ titulo, onPress, variante = 'primario', disabled, style 
       accessibilityRole="button"
       onPress={onPress}
       disabled={disabled}
+      focusable={focusable}
       style={({ pressed }) => [
         s.boton,
         { backgroundColor: fondo, opacity: pressed ? 0.85 : 1 },
@@ -132,6 +148,10 @@ const s = StyleSheet.create({
   tarjeta: { backgroundColor: color.tarjeta, borderRadius: radio, padding: 20, marginBottom: 16 },
   cielo: { backgroundColor: color.seleccion },
   flota: sombra,
+  fila: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, paddingVertical: 18, borderTopWidth: 1, borderColor: color.borde },
+  filaTextos: { flex: 1 },
+  filaTitulo: { fontSize: 17, lineHeight: 24, fontWeight: '600', color: color.texto },
+  filaDetalle: { fontSize: 15, lineHeight: 21, color: color.suave },
   boton: {
     borderRadius: 999,
     minHeight: 54,
