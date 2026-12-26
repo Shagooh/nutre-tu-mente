@@ -2,7 +2,7 @@
 # Valida el nombre de la rama de un Pull Request, su versión y, en un hotfix, que parta de producción.
 #
 # Un solo árbol: todo va hacia main. Solo existen dos tipos de rama de trabajo:
-#   feature/...  trabajo normal. Si cambia la versión, debe ser válida, nueva y mayor.
+#   feature/...  trabajo normal. Si cambia la app, DEBE subir la versión; si la sube, debe ser válida, nueva y mayor.
 #   hotfix/...   arreglo urgente: debe crearse desde lo que está en producción (última etiqueta vX.Y.Z)
 #                con scripts/crear-hotfix.sh, y DEBE subir la versión (se publicará a producción).
 #
@@ -42,9 +42,11 @@ ULTIMA="${ETIQUETA#v}"
 
 [[ "$VERSION" =~ $RE_SEMVER ]] || falla "La versión de package.json (\"$VERSION\") no es válida. Debe ser X.Y.Z (por ejemplo 1.2.0)."
 
-# --- feature: la versión puede quedarse igual; si cambia, debe ser nueva y mayor ---
+# --- feature: si cambia la app, sube la versión; si no (documentos, pruebas, pipeline), puede quedarse igual ---
 if [[ "$HEAD_REF" == feature/* ]]; then
-  if [ "$VERSION" != "$BASE_VERSION" ]; then
+  # Se compara con el punto de partida de la rama: lo que main avanzó después no es un cambio de esta rama.
+  PARTIDA="$(git merge-base origin/main "$HEAD_SHA")"
+  if [ "$VERSION" != "$(version_en "$PARTIDA")" ]; then
     existe_etiqueta "v$VERSION" && falla "La versión $VERSION ya se publicó (etiqueta v$VERSION) y no se puede repetir. $SUBIR"
     if [ -n "$ETIQUETA" ] && ! es_mayor "$VERSION" "$ULTIMA"; then
       falla "La versión $VERSION debe ser MAYOR que la última publicada ($ULTIMA). $SUBIR"
@@ -52,7 +54,12 @@ if [[ "$HEAD_REF" == feature/* ]]; then
     es_mayor "$VERSION" "$BASE_VERSION" || falla "La versión $VERSION debe ser MAYOR que la que ya tiene main ($BASE_VERSION). $SUBIR"
     echo "OK: feature hacia main, sube la versión de $BASE_VERSION a $VERSION."
   else
-    echo "OK: feature hacia main (la versión no cambia: $VERSION)."
+    CAMBIOS="$(cambios_de_la_app "$PARTIDA" "$HEAD_SHA")"
+    if [ -n "$CAMBIOS" ]; then
+      echo "Cambian la app:"; head -20 <<< "$CAMBIOS"
+      falla "Este Pull Request cambia la app sin subir la versión (main tiene $BASE_VERSION). Cada cambio en la app debe subirla. $SUBIR"
+    fi
+    echo "OK: feature hacia main. No cambia la app, así que no hace falta subir la versión."
   fi
   exit 0
 fi

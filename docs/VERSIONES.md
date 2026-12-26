@@ -12,6 +12,7 @@ puede repetir**: la pipeline lo comprueba.
 | `package.json` y `package-lock.json` deben decir **lo mismo** | `1 · Probar` |
 | **Para publicar a producción hace falta una versión nueva y mayor** que la última publicada | `0 · Destino` |
 | Si la etiqueta `vX.Y.Z` ya existe, **esa versión no se puede volver a publicar** | `0 · Destino` |
+| **Un Pull Request que cambia la app debe subir la versión** | `0 · Reglas de ramas` y, al unirlo a `main`, `0 · Destino` |
 | En un Pull Request, si una `feature/` cambia la versión, debe ser **mayor** que la de `main` y que la última publicada | `0 · Reglas de ramas` |
 | Un `hotfix/` **debe subir la versión** (siempre se publica a producción) | `0 · Reglas de ramas` y `0 · Destino` |
 | Publicar a **staging** no exige versión nueva | — |
@@ -44,10 +45,21 @@ tocar `app.json`.
 
 ## Cuándo se cambia la versión
 
-- **No en cada Pull Request.** Una `feature/` normal deja la versión como está.
-- **Al preparar una publicación:** un Pull Request pequeño (`feature/version-1-2-0`) que solo ejecuta `npm version …` y
-  se une a `main`. Luego se publica a producción desde `main`.
+- **En cada Pull Request que cambia la app**, dentro del mismo Pull Request. Elige `patch`, `minor` o `major` con la tabla
+  de arriba. Así cada versión de staging se distingue de la anterior.
+- **No hace falta** si no cambia la app: documentos, OpenSpec, pruebas, pipeline, `firestore.rules` o herramientas de
+  desarrollo.
+- **Al publicar a producción** se usa la versión que ya tiene `main`. No todas las versiones llegan a producción, así que es
+  normal que haya saltos entre etiquetas (por ejemplo, de `v2.0.0` a `v2.3.1`).
 - **En un hotfix:** `scripts/crear-hotfix.sh` ya sube el `patch` en el primer commit.
+
+**Qué cuenta como cambio en la app:** `src/` y `assets/` (salvo pruebas), `App.js`, `index.js`, `app.json`,
+`app.config.js`, `metro.config.js` y las dependencias que se instalan en la app. La lista está en `cambios_de_la_app`, en
+[`lib-version.sh`](../.github/scripts/lib-version.sh).
+
+**Si hay dos Pull Request abiertos a la vez**, el segundo debe actualizarse desde `main` y volver a subir la versión después
+de unir el primero. Si los dos llegan con el mismo número, `0 · Destino` falla al unir el segundo y **no se publica en
+staging** hasta que otro Pull Request suba la versión.
 
 ## Ver qué versión hay dónde
 
@@ -77,6 +89,8 @@ mayor que la del hotfix (`1.0.1`) y pasará la regla.
 |---|---|
 | "La versión X ya se publicó … no se puede repetir" | Sube la versión (`npm version …`): ya hay una etiqueta con ese número. |
 | "debe ser MAYOR que la última publicada" | Tu versión es igual o menor que la de producción. Súbela por encima. |
+| "cambia la app sin subir la versión" | Sube la versión en ese mismo Pull Request. |
+| "main ya tenía la versión X" (al unir) | Dos Pull Request usaron el mismo número: abre otro que solo suba la versión. |
 | "package-lock.json dice … y package.json dice …" | Se cambió a mano un solo archivo. Usa `npm version … --no-git-tag-version`. |
 | "no es válida. Debe ser X.Y.Z" | Quita letras o prefijos (`v`, `-beta`) y deja tres números. |
 | "Un hotfix … debe SUBIR la versión" | Falta el `patch`: créalo con `scripts/crear-hotfix.sh`, que lo hace solo. |

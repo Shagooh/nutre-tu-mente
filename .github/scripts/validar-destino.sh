@@ -56,7 +56,17 @@ VERSION="$(version_en "$SHA")"
 ETIQUETA="$(ultima_etiqueta)"
 ULTIMA="${ETIQUETA#v}"
 
-# 2) Reglas adicionales para producción
+# 2) Al unir a main: si cambió la app, la versión tuvo que subir. El Pull Request ya lo comprueba, pero dos abiertos a la
+#    vez pueden subir al MISMO número y git los une sin conflicto. Un hotfix conserva la versión de main (docs/VERSIONES.md).
+if [ "$EVENTO" = "push" ] && [ "$ORIGEN" = "main" ] && git rev-parse -q --verify "$SHA^1" >/dev/null; then
+  ANTERIOR="$(version_en "$SHA^1")"
+  if ! [[ "$(git log -1 --format=%s "$SHA")" =~ from\ [^/]+/hotfix/ ]] && ! es_mayor "$VERSION" "$ANTERIOR" \
+    && [ -n "$(cambios_de_la_app "$SHA^1" "$SHA")" ]; then
+    falla "Esta unión cambia la app, pero main ya tenía la versión $ANTERIOR: probablemente dos Pull Request subieron al mismo número. No se publica en staging. Abre un Pull Request que solo suba la versión con: npm version patch --no-git-tag-version"
+  fi
+fi
+
+# 3) Reglas adicionales para producción
 if [ "$ENTORNO" = "produccion" ]; then
   # (v) La versión debe ser válida, nueva y mayor que la última publicada: así nunca se repite.
   [[ "$VERSION" =~ $RE_SEMVER ]] || falla "La versión de package.json (\"$VERSION\") no es válida. Debe ser X.Y.Z (por ejemplo 1.2.0)."

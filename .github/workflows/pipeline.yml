@@ -73,6 +73,8 @@ jobs:
       - run: npm ci
       - name: Validar la versión (package.json y package-lock.json)
         run: node .github/scripts/validar-version.js
+      - name: Reglas de versión
+        run: npm run test:versiones
       - name: Pruebas
         run: npm test -- --ci
       - name: Lint y comprobación gradual de JavaScript
