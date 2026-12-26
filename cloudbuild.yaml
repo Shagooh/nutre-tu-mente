@@ -13,7 +13,7 @@
 
 substitutions:
   _ENTORNO: staging              # staging | produccion
-  _FIREBASE_PROJECT: ''          # id del proyecto, ej. nutre-tu-mente-staging
+  _FIREBASE_PROJECT: ''          # id del proyecto, ej. nutre-tu-mente-stg-…
   _FIREBASE_API_KEY: ''
   _FIREBASE_AUTH_DOMAIN: ''
   _FIREBASE_APP_ID: ''

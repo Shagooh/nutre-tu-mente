@@ -5,7 +5,7 @@ El pipeline publica la app, pero **no** publica `firestore.rules`. Cada paso rem
 ## Orden
 1. Unir la entrega A. La app lee los datos nuevos y todavía no los crea.
 2. Comprobar que las reglas pasan en el emulador: `npm run test:rules`.
-3. Publicar las reglas en staging. Verificar antes que el proyecto es el de staging:
+3. Publicar las reglas en staging. El proyecto debe ser exactamente el de la variable `EXPO_PUBLIC_FIREBASE_PROJECT_ID` de GitHub, no uno de nombre parecido:
    `npx firebase deploy --only firestore:rules --project <proyecto-de-staging>`
 4. Con una cuenta de prueba, sincronizar un perfil anterior y guardar un check-in normal. Ambos deben funcionar igual.
 5. Unir la entrega B y repetir la prueba con "Otro", dos momentos y dos estilos.
