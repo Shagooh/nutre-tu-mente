@@ -26,7 +26,7 @@ imagen con la gama de colores. La Fase 2 queda fuera.
 | 1. Base visual | Colores, letra, iconos, controles flotantes, Herramientas, aviso de borrado | Nada externo |
 | 2. Inicio y check-in | Nuevo Inicio y tres pasos | Marca: abrazo. Equipo clínico: iconos |
 | 3. Bosque y progreso | Días, resumen y leyenda | Nada externo; las seis especies siguen pendientes de sus SVG |
-| 4. Ajustes de noviembre | "Otro", momentos, estilos, enlace, regresos | Propuesta propia y despliegue de reglas antes que la app |
+| 4. Ajustes de noviembre | "Otro", momentos, estilos, enlace, regresos | Aprobar `ajustar-registro-y-regresos`; equipo clínico: aviso semanal y "Otro"; reglas publicadas antes que la app |
 | 5. Diagnóstico y preferencias | 12 preguntas, resultado, siete preferencias, derivación y edad | Acuerdo sobre datos (tarea 5.1), textos de derivación y menores |
 | 6. Herramientas nuevas | Me está costando completo, ¿Tengo hambre?, Acabo de comer, Diario | Aprobación clínica, protocolo de crisis, acuerdo sobre datos |
 | 7. Contenido y seguimiento | Audios, cápsulas 1 a 4, frases, Mi semana, Mis logros | Archivos de audio y textos |
