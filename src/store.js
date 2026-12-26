@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { asegurarIds, nuevoId, tocarPerfil } from './fusion';
 import { identidadBosqueValida, migrarCalendario } from './contrato-bosque';
@@ -41,20 +42,35 @@ export function useStore() {
   const [persistencia] = useState(() => crearPersistencia(
     revisionDiagnostico ? { getItem: async () => null, setItem: async () => {} } : AsyncStorage,
     KEY, prepararDatos));
+  // Una apertura es arrancar la app o traerla de segundo plano. No depende de la red.
+  const registrarVisita = useCallback(async () => {
+    let retorno = false, repetida = false;
+    await persistencia.actualizar((d) => {
+      // Dos activaciones seguidas cuentan como una y no ocultan el mensaje.
+      repetida = d.ultimaVisita === hoyISO();
+      retorno = Boolean(d.perfil) && diasDesde(d.ultimaVisita) >= 3;
+      return { ultimaVisita: hoyISO(), ...(retorno ? { retornos: d.retornos + 1, ...tocarPerfil() } : {}) };
+    });
+    if (!repetida) setVuelve(retorno);
+  }, [persistencia]);
   const cargar = useCallback(async () => {
     setError(null);
     try {
-      const d = await persistencia.cargar();
-      const retorno = d.perfil && diasDesde(d.ultimaVisita) >= 3;
-      await persistencia.actualizar(() => ({
-        ultimaVisita: hoyISO(),
-        ...(retorno ? { retornos: d.retornos + 1, ...tocarPerfil() } : {}),
-      }));
-      setVuelve(Boolean(retorno));
+      await persistencia.cargar();
+      await registrarVisita();
     } catch {
       setError('No pudimos recuperar o guardar tus datos. Tu copia se conserva. Intenta otra vez.');
     }
-  }, [persistencia]);
+  }, [persistencia, registrarVisita]);
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (estado) => {
+      const d = persistencia.leerActual();
+      // El mismo día no cambia nada: el mensaje sigue hasta que lo cierre.
+      if (estado !== 'active' || !d || d.borrado || d.ultimaVisita === hoyISO()) return;
+      registrarVisita().catch(() => setError('No pudimos guardar el cambio. Tus datos anteriores se conservan. Intenta otra vez.'));
+    });
+    return () => sub.remove();
+  }, [persistencia, registrarVisita]);
   useEffect(() => {
     const quitar = persistencia.escuchar(setDatos);
     void Promise.resolve().then(cargar);

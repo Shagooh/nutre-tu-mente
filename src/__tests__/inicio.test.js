@@ -40,10 +40,24 @@ test('conserva los avisos condicionales y la flor de un perfil antiguo', () => {
   const cerrar = jest.fn();
   const cuestas = Array.from({ length: 5 }, () => ({ fecha: new Date().toLocaleDateString('sv-SE') }));
   render(<Hoy datos={datos({ cuestas, perfil: { flor: 'girasol', nombre: 'Cata', estilo: 'autocuidado' } })} vuelve nubeActiva onCerrarVuelve={cerrar} onAbrir={jest.fn()} />);
-  fireEvent.press(screen.getByText('Gracias'));
+  fireEvent.press(screen.getByText('Ahora no'));
   expect(cerrar).toHaveBeenCalled();
   expect(screen.getByText(/Esta semana ha sido intensa/)).toBeTruthy();
   expect(screen.getByText('Crear cuenta (opcional)')).toBeTruthy();
   expect(screen.getByLabelText(/Tu Girasol/)).toBeTruthy();
   expect(screen.queryByText('Mi bosque')).toBeNull();
+});
+
+test('al volver recibe el texto acordado, sin contar días, y puede ir al check-in', () => {
+  const cerrar = jest.fn(), abrir = jest.fn();
+  const { rerender } = render(<Hoy datos={datos()} vuelve onCerrarVuelve={cerrar} onAbrir={abrir} />);
+  expect(screen.getByText('Me alegra que hayas vuelto, Cata. ¿Cómo te va hoy?')).toBeTruthy();
+  expect(screen.queryByText(/te estuvo esperando/)).toBeNull();
+  fireEvent.press(screen.getByRole('button', { name: 'Hacer check-in' }));
+  expect(cerrar).toHaveBeenCalledTimes(1);
+  expect(abrir).toHaveBeenCalledWith('checkin');
+  rerender(<Hoy datos={datos({ perfil: { ...datos().perfil, nombre: 'tú' } })} vuelve onCerrarVuelve={cerrar} onAbrir={abrir} />);
+  expect(screen.getByText('Me alegra que hayas vuelto. ¿Cómo te va hoy?')).toBeTruthy();
+  rerender(<Hoy datos={datos()} vuelve={false} onCerrarVuelve={cerrar} onAbrir={abrir} />);
+  expect(screen.queryByText(/hayas vuelto/)).toBeNull();
 });

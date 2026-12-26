@@ -1,7 +1,7 @@
 import { fusionarPerfil } from '../contratos-sync';
 import { FRASES } from '../content';
 import { fraseDelDia } from '../logic';
-import { cambioDeEstilo, estilosDe, momentosDe, normalizarPreferencias } from '../preferencias';
+import { alternarEstilo, alternarMomento, estilosDe, momentosDe, normalizarPreferencias } from '../preferencias';
 import { prepararDatos } from '../store';
 
 const perfil = { nombre: 'Ana', recordatorios: [], momento: 'tarde', estilo: 'motivacional' };
@@ -27,10 +27,16 @@ test('las listas tienen prioridad, se ordenan y lo desconocido se ignora sin per
   expect(momentosDe({ momento: null })).toEqual([]);
 });
 
-test('cambiar el estilo desde Perfil tiene efecto en los dos formatos', () => {
-  expect(estilosDe({ ...perfil, ...cambioDeEstilo(perfil, 'afirmaciones') })).toEqual(['afirmaciones']);
-  const doble = { ...perfil, estilos: ['motivacional', 'autocuidado'] };
-  expect(estilosDe({ ...doble, ...cambioDeEstilo(doble, 'afirmaciones') })).toEqual(['afirmaciones']);
+test('elegir y quitar respeta el mínimo, el máximo y el orden del catálogo', () => {
+  expect(alternarEstilo(['afirmaciones'], 'motivacional')).toEqual({ estilos: ['motivacional', 'afirmaciones'], aviso: '' });
+  const dos = ['motivacional', 'autocuidado'];
+  const tercero = alternarEstilo(dos, 'afirmaciones');
+  expect(tercero.estilos).toBe(dos);
+  expect(tercero.aviso).toContain('hasta dos');
+  expect(alternarEstilo(dos, 'motivacional').estilos).toEqual(['autocuidado']);
+  expect(alternarEstilo(['autocuidado'], 'autocuidado').estilos).toEqual(['autocuidado']);
+  expect(alternarMomento(['noche'], 'tarde')).toEqual(['tarde', 'noche']);
+  expect(alternarMomento(['noche'], 'noche')).toEqual([]);
 });
 
 test('dos estilos se alternan y ninguna frase se repite antes de agotar el suyo', () => {

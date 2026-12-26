@@ -19,10 +19,10 @@
 
 ## 4. Entrega B: opciones y textos
 - [ ] 4.1 Añadir "Otro" y su texto al segundo paso, con vuelta atrás y error de guardado (depende de 1.2).
-- [ ] 4.2 Permitir varios momentos en la encuesta y señalar los recordatorios que coinciden.
-- [ ] 4.3 Permitir uno o dos estilos en la bienvenida y en Perfil, y alternar la frase del día.
-- [ ] 4.4 Añadir el enlace a la lección en "Me está costando" y probar el regreso al mismo paso.
-- [ ] 4.5 Cambiar el mensaje de regreso y evaluarlo también al volver de segundo plano.
+- [x] 4.2 Permitir varios momentos en la encuesta y señalar los recordatorios que coinciden.
+- [x] 4.3 Permitir uno o dos estilos en la bienvenida y en Perfil, y alternar la frase del día.
+- [x] 4.4 Añadir el enlace a la lección en "Me está costando" y probar el regreso al mismo paso.
+- [x] 4.5 Cambiar el mensaje de regreso y evaluarlo también al volver de segundo plano.
 
 ## 5. Entrega C: aviso semanal
 - [ ] 5.1 Consultar la documentación de `expo-notifications` para el SDK instalado y cancelar los recordatorios por identificador.
