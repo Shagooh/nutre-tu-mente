@@ -10,6 +10,7 @@ import { Barra, Boton, Escala, Opcion, Pantalla, Tarjeta, Texto, Titulo } from '
 import { ESTILOS, MOMENTOS, OBJETIVOS, SLOTS } from '../content';
 import { BIENVENIDA } from '../content/bienvenida';
 import { fraseDelDia, horaTexto, hoyISO } from '../logic';
+import { alternarEstilo, alternarMomento } from '../preferencias';
 import { TITULO } from '../letra';
 import { color } from '../theme';
 
@@ -24,9 +25,10 @@ export default function Onboarding({ onTerminar, onTerminarRevision, nubeActiva,
   const t = useTrato({ trato });
   const [nombre, setNombre] = useState('');
   const [objetivo, setObjetivo] = useState(null);
-  const [momento, setMomento] = useState(null);
+  const [momentos, setMomentos] = useState([]);
   const [recordatorios, setRecordatorios] = useState(SLOTS.map((s) => ({ id: s.id, h: s.h, m: s.m, activo: false })));
-  const [estilo, setEstilo] = useState('autocuidado');
+  const [estilos, setEstilos] = useState(['autocuidado']);
+  const [avisoEstilo, setAvisoEstilo] = useState('');
   const [espacio, setEspacio] = useState(null);
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState('');
@@ -41,9 +43,13 @@ export default function Onboarding({ onTerminar, onTerminarRevision, nubeActiva,
   const siguiente = () => ir(paso + 1);
   const atras = () => ir(Math.max(0, paso - 1));
 
-  const elegirMomento = (id) => {
-    setMomento(id);
-    // Solo orienta el acompañamiento. Los recordatorios requieren elección propia.
+  // Los momentos solo orientan. Los recordatorios requieren elección propia.
+  const elegirMomento = (id) => setMomentos((ms) => alternarMomento(ms, id));
+
+  const elegirEstilo = (id) => {
+    const cambio = alternarEstilo(estilos, id);
+    setEstilos(cambio.estilos);
+    setAvisoEstilo(cambio.aviso);
   };
 
   const alternar = (id) =>
@@ -60,8 +66,11 @@ export default function Onboarding({ onTerminar, onTerminarRevision, nubeActiva,
         ...(trato ? { trato } : {}),
         nombre: nombre.trim() || 'tú',
         objetivo,
-        momento,
-        estilo,
+        momentos,
+        estilos,
+        // Formato anterior, para otro teléfono con una versión que aún no lee las listas.
+        momento: momentos[0],
+        estilo: estilos[0],
         // Contrato histórico de especie, compatible con el perfil y las reglas actuales.
         flor: 'roble',
         recordatorios,
@@ -159,13 +168,13 @@ export default function Onboarding({ onTerminar, onTerminarRevision, nubeActiva,
       </>
     );
   } else if (paso === 4) {
-    puedeSeguir = !!momento;
+    puedeSeguir = momentos.length > 0;
     contenido = (
       <>
         <Titulo>¿Cuándo te cuesta más?</Titulo>
-        <Texto suave style={{ marginBottom: 14 }}>Así sabemos cuándo acompañarte mejor.</Texto>
+        <Texto suave style={{ marginBottom: 14 }}>Puedes elegir más de uno. Así sabemos cuándo acompañarte mejor.</Texto>
         {MOMENTOS.map((m) => (
-          <Opcion key={m.id} titulo={m.texto} activo={momento === m.id} onPress={() => elegirMomento(m.id)} />
+          <Opcion key={m.id} titulo={m.texto} activo={momentos.includes(m.id)} multiple onPress={() => elegirMomento(m.id)} />
         ))}
       </>
     );
@@ -182,8 +191,9 @@ export default function Onboarding({ onTerminar, onTerminarRevision, nubeActiva,
             <Opcion
               key={r.id}
               titulo={`${slot.nombre} · ${horaTexto(r.h, r.m)}`}
-              detalle={slot.titulo}
+              detalle={momentos.includes(r.id) ? `${slot.titulo} · Coincide con un momento que te cuesta` : slot.titulo}
               activo={r.activo}
+              multiple
               onPress={() => alternar(r.id)}
             />
           );
@@ -195,10 +205,11 @@ export default function Onboarding({ onTerminar, onTerminarRevision, nubeActiva,
     contenido = (
       <>
         <Titulo>¿Qué frases prefieres?</Titulo>
-        <Texto suave style={{ marginBottom: 14 }}>Recibirás una frase al día en este estilo.</Texto>
+        <Texto suave style={{ marginBottom: 14 }}>Elige uno o dos estilos. Recibirás una frase al día.</Texto>
         {ESTILOS.map((e) => (
-          <Opcion key={e.id} titulo={e.texto} detalle={fraseDelDia(e.id)} activo={estilo === e.id} onPress={() => setEstilo(e.id)} />
+          <Opcion key={e.id} titulo={e.texto} detalle={fraseDelDia(e.id)} activo={estilos.includes(e.id)} multiple onPress={() => elegirEstilo(e.id)} />
         ))}
+        {avisoEstilo ? <Texto accessibilityRole="alert">{avisoEstilo}</Texto> : null}
       </>
     );
   } else if (paso === 7) {

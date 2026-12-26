@@ -4,13 +4,13 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../components/Letra';
 import Icono from '../components/Icono';
 import Respiracion from '../components/Respiracion';
-import { Boton, Chip, Escala, Opcion, Pantalla, Tarjeta, Texto, Titulo } from '../components/ui';
-import { NECESIDADES, TIPOS_HAMBRE, TRATOS } from '../content';
+import { Boton, Chip, Escala, Fila, Opcion, Pantalla, Tarjeta, Texto, Titulo } from '../components/ui';
+import { LECCIONES, NECESIDADES, TIPOS_HAMBRE, TRATOS } from '../content';
 import { hoyISO } from '../logic';
 import { color } from '../theme';
 
 // Flujo: calma antes → respirar → ¿hambre física o emocional? → ¿qué necesito? → ¿cómo me trato? → calma después
-export default function MeCuesta({ onGuardar, onCerrar }) {
+export default function MeCuesta({ onGuardar, onCerrar, onAbrirLeccion }) {
   const t = useTrato();
   const [paso, setPaso] = useState(0);
   const [calmaAntes, setCalmaAntes] = useState(null);
@@ -24,6 +24,7 @@ export default function MeCuesta({ onGuardar, onCerrar }) {
   const [error, setError] = useState('');
 
   const tipo = TIPOS_HAMBRE.find((t) => t.id === hambre);
+  const leccion = LECCIONES.find((l) => l.id === 'hambre-emocional');
   const accion = NECESIDADES.find((n) => n.id === necesidad);
 
   const terminar = async () => {
@@ -107,6 +108,9 @@ export default function MeCuesta({ onGuardar, onCerrar }) {
           <Tarjeta tono="cielo">
             <Texto>{tipo.tip}</Texto>
           </Tarjeta>
+        ) : null}
+        {hambre === 'emocional' && onAbrirLeccion ? (
+          <Fila titulo={leccion.titulo} detalle={`Lección opcional · ${leccion.minutos} min`} onPress={() => onAbrirLeccion(leccion.id)} />
         ) : null}
       </>
     );

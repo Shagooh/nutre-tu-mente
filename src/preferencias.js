@@ -33,5 +33,15 @@ export function normalizarPreferencias(perfil) {
   return salida;
 }
 
-// Elegir un solo estilo en un perfil que ya usa la lista debe cambiar la lista, que tiene prioridad.
-export const cambioDeEstilo = (perfil, id) => (Object.hasOwn(perfil, 'estilos') ? { estilos: [id] } : { estilo: id });
+export const alternarMomento = (momentos, id) => ordenar('momentos',
+  momentos.includes(id) ? momentos.filter((m) => m !== id) : [...momentos, id]);
+
+// Siempre queda uno, y nunca más de dos: si no se puede cambiar, devuelve la misma lista y el motivo.
+export function alternarEstilo(estilos, id) {
+  if (estilos.includes(id)) {
+    return estilos.length === 1 ? { estilos, aviso: 'Deja al menos un estilo elegido.' }
+      : { estilos: estilos.filter((e) => e !== id), aviso: '' };
+  }
+  return estilos.length >= MAX_ESTILOS ? { estilos, aviso: 'Puedes elegir hasta dos. Quita uno para cambiarlo.' }
+    : { estilos: ordenar('estilos', [...estilos, id]), aviso: '' };
+}

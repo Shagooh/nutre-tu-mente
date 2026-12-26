@@ -28,6 +28,8 @@ export default function Hoy({ datos, vuelve, nubeActiva, usuario, onCerrarVuelve
   // Con poco espacio o letra ampliada, la nota baja de los brazos para no pisar el trazo.
   const notaDentro = fontScale <= 1.15 && anchoAbrazo >= 300;
   const { perfil } = datos;
+  // "tú" es lo que se guarda cuando no indicó un nombre.
+  const nombrePropio = perfil.nombre && perfil.nombre !== 'tú' ? perfil.nombre : '';
   const hoy = relojBosque.hoy();
   const hechoHoy = datos.checkins.some((c) => diaDelBosque(c) === hoy);
   const objetivo = OBJETIVOS.find((o) => o.id === perfil.objetivo);
@@ -47,10 +49,10 @@ export default function Hoy({ datos, vuelve, nubeActiva, usuario, onCerrarVuelve
 
           {vuelve ? (
             <Tarjeta style={s.vuelve}>
-              <Texto style={{ fontWeight: '600' }}>Qué bueno verte de nuevo 🤍</Texto>
-              <Texto suave>Aquí estamos, sin prisa. Tu planta te estuvo esperando.</Texto>
+              <Texto style={{ fontWeight: '600' }}>Me alegra que hayas vuelto{nombrePropio ? `, ${nombrePropio}` : ''}. ¿Cómo te va hoy?</Texto>
+              <Boton titulo="Hacer check-in" onPress={() => { onCerrarVuelve(); onAbrir('checkin'); }} style={s.irCheckin} />
               <Pressable onPress={onCerrarVuelve} accessibilityRole="button" style={s.cerrar}>
-                <Text style={s.cerrarTexto}>Gracias</Text>
+                <Text style={s.cerrarTexto}>Ahora no</Text>
               </Pressable>
             </Tarjeta>
           ) : null}
@@ -120,6 +122,7 @@ const s = StyleSheet.create({
   bienvenida: { backgroundColor: color.seleccion, paddingHorizontal: 24 },
   logo: { alignSelf: 'flex-start', marginLeft: -14, marginBottom: 6 },
   saludo: { marginBottom: 6 },
+  irCheckin: { marginTop: 12, marginBottom: 4 },
   vuelve: { marginTop: 16, marginBottom: 0 },
   cerrar: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
   cerrarTexto: { color: color.texto, fontWeight: '700', fontSize: 16 },

@@ -73,11 +73,15 @@ export function Boton({ titulo, onPress, variante = 'primario', disabled, focusa
   );
 }
 
-export function Chip({ texto, activo, onPress }) {
+// Con `multiple` se anuncia como casilla: se pueden elegir varias.
+const rolEleccion = (multiple, activo) => (multiple
+  ? { accessibilityRole: 'checkbox', accessibilityState: { checked: !!activo } }
+  : { accessibilityRole: 'button', accessibilityState: { selected: !!activo } });
+
+export function Chip({ texto, activo, onPress, multiple }) {
   return (
     <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ selected: !!activo }}
+      {...rolEleccion(multiple, activo)}
       onPress={onPress}
       style={[s.chip, activo && s.chipActivo]}
     >
@@ -86,11 +90,10 @@ export function Chip({ texto, activo, onPress }) {
   );
 }
 
-export function Opcion({ titulo, detalle, activo, onPress }) {
+export function Opcion({ titulo, detalle, activo, onPress, multiple }) {
   return (
     <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ selected: !!activo }}
+      {...rolEleccion(multiple, activo)}
       onPress={onPress}
       style={[s.opcion, activo && s.opcionActiva]}
     >

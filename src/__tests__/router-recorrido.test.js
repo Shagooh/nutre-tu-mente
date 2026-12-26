@@ -283,3 +283,21 @@ test.each([['Me está costando', '/me-esta-costando'], ['Pausa de 1 minuto', '/r
     fireEvent.press(screen.getByText(titulo));
     expect(screen.getPathname()).toBe(ruta);
   });
+
+test('hambre emocional abre la lección y vuelve al mismo paso con las respuestas', () => {
+  renderRouter(rutas, { initialUrl: '/me-esta-costando' });
+  fireEvent.press(screen.getByLabelText('2 de 5'));
+  fireEvent.press(screen.getByText('Continuar'));
+  fireEvent.press(screen.getByText('Saltar la respiración'));
+  const enlace = () => screen.queryByText('Lección opcional · 2 min');
+  fireEvent.press(screen.getByText('Hambre física'));
+  expect(enlace()).toBeNull();
+  fireEvent.press(screen.getByText('Hambre emocional'));
+  fireEvent.press(enlace());
+  expect(screen).toHavePathname('/leccion/hambre-emocional');
+  act(() => router.back());
+  expect(screen).toHavePathname('/me-esta-costando');
+  expect(screen.getByRole('button', { name: /^Hambre emocional/ })).toBeSelected();
+  fireEvent.press(screen.getByText('Continuar'));
+  expect(screen.getByText('¿Qué necesitas ahora?')).toBeTruthy();
+});

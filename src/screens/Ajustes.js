@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../components/Letra';
 import { Boton, Chip, Pantalla, Subtitulo, Tarjeta, Texto, Titulo } from '../components/ui';
 import { ESTILOS, FLORES, SLOTS } from '../content';
-import { cambioDeEstilo, estilosDe } from '../preferencias';
+import { alternarEstilo, estilosDe } from '../preferencias';
 import { horaTexto } from '../logic';
 import { color } from '../theme';
 import BellotaRoble from '../components/BellotaRoble';
@@ -38,6 +38,14 @@ export default function Ajustes({
   };
   const [confirmar, setConfirmar] = useState(false);
   const [errorBorrar, setErrorBorrar] = useState('');
+
+  const [avisoEstilo, setAvisoEstilo] = useState('');
+  const elegirEstilo = (id) => {
+    const actuales = estilosDe(perfil);
+    const { estilos, aviso } = alternarEstilo(actuales, id);
+    setAvisoEstilo(aviso);
+    if (estilos !== actuales) onCambiarPerfil({ estilos });
+  };
 
   const mover = (id, minutos) => {
     onCambiarRecordatorios(
@@ -121,11 +129,13 @@ export default function Ajustes({
 
       <Tarjeta>
         <Subtitulo>Estilo de frases</Subtitulo>
+        <Texto suave style={{ fontSize: 14 }}>Elige uno o dos.</Texto>
         <View style={s.chips}>
           {ESTILOS.map((e) => (
-            <Chip key={e.id} texto={e.texto} activo={estilosDe(perfil).includes(e.id)} onPress={() => onCambiarPerfil(cambioDeEstilo(perfil, e.id))} />
+            <Chip key={e.id} texto={e.texto} activo={estilosDe(perfil).includes(e.id)} multiple onPress={() => elegirEstilo(e.id)} />
           ))}
         </View>
+        {avisoEstilo ? <Texto accessibilityRole="alert">{avisoEstilo}</Texto> : null}
       </Tarjeta>
 
       <Tarjeta>
