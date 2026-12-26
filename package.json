@@ -35,6 +35,7 @@
     "test": "jest",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
+    "test:versiones": "node --test tests/versiones.test.cjs",
     "test:rules": "firebase emulators:exec --only firestore --project demo-nutrimind \"node --test tests/firestore.rules.test.cjs\""
   },
   "private": true,

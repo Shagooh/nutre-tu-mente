@@ -58,10 +58,10 @@ Esa etiqueta es la referencia de la que **debe salir cualquier hotfix**. Cómo s
 ## Camino normal
 
 1. `git switch main && git pull && git switch -c feature/nombre`
-2. Pull Request **hacia `main`**. La pipeline prueba y compila; la otra persona revisa.
+2. Si cambia la app, **sube la versión** en la misma rama (`npm version <patch|minor|major> --no-git-tag-version`, ver
+   [VERSIONES.md](VERSIONES.md)). Pull Request **hacia `main`**. La pipeline prueba y compila; la otra persona revisa.
 3. Al unirlo, **staging se actualiza solo**. Se prueba ahí.
-4. Para publicar a producción, primero **sube la versión** (Pull Request pequeño con `npm version <patch|minor|major>
-   --no-git-tag-version`, ver [VERSIONES.md](VERSIONES.md)) y únelo a `main`.
+4. Para publicar a producción se usa la versión que ya tiene `main`: debe ser mayor que la última publicada.
 5. **Run workflow → rama `main` → entorno `produccion`**, y aprobar. El resumen de la ejecución lista **qué commits se
    van a publicar** (los que hay desde la versión actual) y, al terminar, la pipeline crea la etiqueta `vX.Y.Z`.
 
@@ -94,6 +94,8 @@ debería, un texto clínico es incorrecto o se publicó con una configuración e
 |---|---|
 | Pull Request de `feature/…` hacia `main` | ✅ |
 | Pull Request de `hotfix/…` hacia `main` que parte de producción | ✅ |
+| `feature/…` que cambia la app sin subir la versión | ❌ "Cada cambio en la app debe subirla" |
+| Unir a `main` un cambio de la app con una versión que `main` ya tenía | ❌ No se publica en staging |
 | Hotfix que arrastra cambios de `main` sin publicar | ❌ "créalo con `scripts/crear-hotfix.sh`" |
 | Hotfix que no parte de la última versión de producción | ❌ |
 | Hotfix que no sube la versión | ❌ "debe SUBIR la versión" |

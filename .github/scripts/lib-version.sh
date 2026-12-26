@@ -30,3 +30,24 @@ es_mayor() {
 existe_etiqueta() {
   git rev-parse -q --verify "refs/tags/$1" >/dev/null 2>&1
 }
+
+# Huella de lo que se instala en la app: dependencias de producción y sus versiones exactas. Sin las de desarrollo
+# ni la versión de la propia app, para que subirla no cuente como un cambio.
+huella_dependencias() {
+  { git show "$1:package.json" 2>/dev/null || echo '{}'; printf '\0'; git show "$1:package-lock.json" 2>/dev/null || echo '{}'; } | node -e '
+    let s = "";
+    process.stdin.on("data", (d) => (s += d)).on("end", () => {
+      const [p, l] = s.split("\0").map((t) => JSON.parse(t));
+      const instaladas = Object.entries(l.packages || {}).filter(([k, v]) => k && !v.dev).map(([k, v]) => [k, v.version]);
+      const datos = JSON.stringify([p.main, p.dependencies, p.overrides, p.expo, instaladas]);
+      console.log(require("crypto").createHash("sha256").update(datos).digest("hex"));
+    });'
+}
+
+# Lista lo que cambia LA APP entre dos revisiones (nada si solo cambian pruebas, documentos, pipeline o reglas).
+cambios_de_la_app() {
+  git diff --name-only --no-renames "$1" "$2" -- \
+    src assets App.js index.js app.json app.config.js metro.config.js \
+    ':(exclude,glob)**/__tests__/**' ':(exclude)assets/pruebas'
+  if [ "$(huella_dependencias "$1")" != "$(huella_dependencias "$2")" ]; then echo "dependencias (package.json o package-lock.json)"; fi
+}
