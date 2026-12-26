@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useState } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, Text, Vibration, View } from 'react-native';
+import { Animated, Easing, Pressable, StyleSheet, Vibration, View } from 'react-native';
+import { Text } from './Letra';
 import { color } from '../theme';
 
 const CICLO = 10; // 4 s inhalando + 6 s exhalando
@@ -82,12 +83,12 @@ const s = StyleSheet.create({
     width: 150,
     height: 150,
     borderRadius: 75,
-    backgroundColor: color.primarioClaro,
-    borderWidth: 2,
-    borderColor: color.primario,
+    backgroundColor: color.seleccion,
+    borderWidth: 3,
+    borderColor: color.dibujo,
   },
   centro: { width: 150, height: 150, borderRadius: 75, alignItems: 'center', justifyContent: 'center' },
-  centroTexto: { fontSize: 20, fontWeight: '600', color: color.primario, textAlign: 'center' },
+  centroTexto: { fontSize: 20, fontWeight: '600', color: color.texto, textAlign: 'center' },
   ayuda: { marginTop: 8, fontSize: 15, color: color.suave },
   tiempo: { marginTop: 4, fontSize: 14, color: color.suave },
 });

@@ -1,6 +1,8 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { Boton, Pantalla, Tarjeta, Texto, Titulo } from '../components/ui';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../components/Letra';
+import { Boton, Pantalla, Subtitulo, Tarjeta, Texto, Titulo } from '../components/ui';
 import { LECCIONES, OBJETIVOS } from '../content';
+import { TITULO } from '../letra';
 import { color } from '../theme';
 
 export default function Lecciones({ datos, abrirId, onLeida, onAbrir, onVolver }) {
@@ -17,19 +19,19 @@ export default function Lecciones({ datos, abrirId, onLeida, onAbrir, onVolver }
         <Pressable onPress={onVolver} accessibilityRole="button" style={{ marginBottom: 12 }}>
           <Text style={s.volver}>‹ Aprende</Text>
         </Pressable>
-        <Text style={s.tema}>{l.tema.toUpperCase()} · {l.minutos} MIN</Text>
+        <Text style={s.tema}>{l.tema} · {l.minutos} min</Text>
         <Titulo>{l.titulo}</Titulo>
         <View style={{ marginTop: 10 }}>
           {l.parrafos.map((p, i) => (
             <Texto key={i} style={{ marginBottom: 14 }}>{p}</Texto>
           ))}
         </View>
-        <Tarjeta tono="verde">
-          <Text style={s.tema}>PARA PRACTICAR</Text>
+        <Tarjeta tono="cielo">
+          <Subtitulo>Para practicar</Subtitulo>
           <Texto>{l.ejercicio}</Texto>
         </Tarjeta>
         {leida ? (
-          <Texto style={{ textAlign: 'center', color: color.primario, fontWeight: '600' }}>Leída ✓</Texto>
+          <Texto style={{ textAlign: 'center', color: color.texto, fontWeight: '600' }}>Leída ✓</Texto>
         ) : (
           <Boton titulo="Marcar como leída" onPress={() => onLeida(l.id)} />
         )}
@@ -46,11 +48,11 @@ export default function Lecciones({ datos, abrirId, onLeida, onAbrir, onVolver }
         const sugerida = l.id === objetivo?.leccion && !leida;
         return (
           <Pressable key={l.id} onPress={() => onAbrir(l.id)} accessibilityRole="button">
-            <Tarjeta tono={sugerida ? 'verde' : undefined}>
-              <Text style={s.tema}>{l.tema.toUpperCase()} · {l.minutos} MIN</Text>
-              <Texto style={{ fontWeight: '600', fontSize: 17 }}>{l.titulo}</Texto>
+            <Tarjeta flota tono={sugerida ? 'cielo' : undefined}>
+              <Text style={s.tema}>{l.tema} · {l.minutos} min</Text>
+              <Text style={s.titulo}>{l.titulo}</Text>
               {sugerida ? <Texto suave style={s.nota}>Pensada para lo que quieres lograr</Texto> : null}
-              {leida ? <Texto style={[s.nota, { color: color.primario }]}>Leída ✓</Texto> : null}
+              {leida ? <Texto style={[s.nota, { color: color.texto }]}>Leída ✓</Texto> : null}
             </Tarjeta>
           </Pressable>
         );
@@ -60,7 +62,8 @@ export default function Lecciones({ datos, abrirId, onLeida, onAbrir, onVolver }
 }
 
 const s = StyleSheet.create({
-  volver: { color: color.primario, fontSize: 16, fontWeight: '600' },
-  tema: { fontSize: 12, letterSpacing: 1, color: color.suave, fontWeight: '600', marginBottom: 6 },
+  volver: { color: color.texto, fontSize: 16, fontWeight: '600' },
+  tema: { fontSize: 14, color: color.suave, marginBottom: 4 },
+  titulo: { fontSize: 20, lineHeight: 26, fontFamily: TITULO, fontWeight: '700', color: color.texto },
   nota: { fontSize: 14, marginTop: 4 },
 });

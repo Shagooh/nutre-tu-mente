@@ -112,10 +112,10 @@ test('Ajustes conserva el roble sin ofrecer flores y mantiene las elecciones ant
   const props = { perfil: { nombre: 'Ana', flor: 'roble', recordatorios: SLOTS.map((s) => ({ ...s, activo: false })) } };
   let tree;
   await act(async () => { tree = create(<Ajustes {...props} />); });
-  expect(texto(tree)).toContain('MI ÁRBOL');
+  expect(texto(tree)).toContain('Mi árbol');
   expect(texto(tree)).not.toContain('Girasol');
   await act(async () => tree.update(<Ajustes {...props} perfil={{ ...props.perfil, flor: 'rosa' }} />));
-  expect(texto(tree)).toContain('MI FLOR');
+  expect(texto(tree)).toContain('Mi flor');
   expect(texto(tree)).toContain('Rosa');
   await act(async () => tree.unmount());
 });

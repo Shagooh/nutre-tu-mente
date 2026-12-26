@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, View } from 'react-native';
+import { Text } from './src/components/Letra';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import * as Sentry from '@sentry/react-native';
@@ -11,6 +12,8 @@ import { limpiar, nuevoId, tocarPerfil } from './src/fusion';
 import { conflicto, iguales } from './src/contratos-sync';
 import { programarRecordatorios } from './src/notifications';
 import { detenerReportes, iniciarReportes } from './src/reportes';
+import { useFonts } from 'expo-font';
+import { FUENTES, LetraLista } from './src/letra';
 import { color } from './src/theme';
 import { revisionDiagnostico } from './src/modo-revision';
 import { crearPerfilRevision } from './src/contrato-incorporacion';
@@ -18,6 +21,8 @@ import { cambiarTrato } from './src/trato-personal';
 
 // Única instancia de almacenamiento/sesión. Router vive en src/app/.
 export default Sentry.wrap(function App({ children }) {
+  // No bloquea: mientras carga, o si falla, se usa la letra del sistema.
+  const [letraLista] = useFonts(FUENTES);
   const store = useStore();
   const nube = useNube(store);
   const { datos, actualizar, error, reintentar } = store;
@@ -51,13 +56,13 @@ export default Sentry.wrap(function App({ children }) {
   };
   const otraCuenta = nube.usuario && datos?.cuentaUid && nube.usuario.uid !== datos.cuentaUid;
   return (
-    <SafeAreaProvider>
+    <SafeAreaProvider><LetraLista.Provider value={letraLista}>
       <EstadoApp.Provider value={{ ...store, ...nube, ...acciones }}>
         <StatusBar style="dark" />
         <View style={{ flex: 1, backgroundColor: color.fondo }}>
           {error ? <Text accessibilityRole="alert">{error}</Text> : null}
           {!datos ? <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-            <ActivityIndicator color={color.primario} />
+            <ActivityIndicator color={color.texto} />
             {error ? <Pressable onPress={reintentar}><Text>Reintentar</Text></Pressable> : null}
           </View> : otraCuenta ? <View>
             <Text>Este teléfono tiene datos de otra cuenta. Cierra la sesión para conservarlos sin mezclarlos.</Text>
@@ -65,6 +70,6 @@ export default Sentry.wrap(function App({ children }) {
           </View> : children}
         </View>
       </EstadoApp.Provider>
-    </SafeAreaProvider>
+    </LetraLista.Provider></SafeAreaProvider>
   );
 });

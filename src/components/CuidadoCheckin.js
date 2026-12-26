@@ -9,12 +9,12 @@ export default function CuidadoCheckin({ registro, onAbrirCuidado }) {
   if (!respuesta) return null;
   return <>
     <Texto suave>Contenido en revisión clínica</Texto>
-    <Tarjeta tono="verde"><Texto>{t(respuesta.validacion)}</Texto></Tarjeta>
+    <Tarjeta tono="cielo"><Texto>{t(respuesta.validacion)}</Texto></Tarjeta>
     {respuesta.accion ? <Tarjeta><Texto>{t(respuesta.accion)}</Texto></Tarjeta> : null}
-    {onAbrirCuidado ? respuesta.recursos.map((recurso) => <Boton key={recurso.href} titulo={recurso.titulo} variante="suave" onPress={() => onAbrirCuidado(recurso.href)} />) : null}
-    {respuesta.apoyo && onAbrirCuidado ? <Tarjeta tono="acento">
-      <Texto>{respuesta.apoyo.texto}</Texto>
-      <Boton titulo={respuesta.apoyo.titulo} variante="acento" onPress={() => onAbrirCuidado(respuesta.apoyo.href)} />
+    {onAbrirCuidado ? respuesta.recursos.map((recurso) => <Boton key={recurso.href} titulo={recurso.titulo} variante="suave" style={{ marginBottom: 16 }} onPress={() => onAbrirCuidado(recurso.href)} />) : null}
+    {respuesta.apoyo && onAbrirCuidado ? <Tarjeta>
+      <Texto style={{ marginBottom: 12 }}>{respuesta.apoyo.texto}</Texto>
+      <Boton titulo={respuesta.apoyo.titulo} variante="apoyo" onPress={() => onAbrirCuidado(respuesta.apoyo.href)} />
     </Tarjeta> : null}
   </>;
 }

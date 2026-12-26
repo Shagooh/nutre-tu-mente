@@ -1,5 +1,7 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from './Letra';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { TITULO } from '../letra';
 import { color, radio, sombra } from '../theme';
 
 export function Pantalla({ children, scroll = true, style, contentStyle, edges = ['top'] }) {
@@ -20,32 +22,24 @@ export function Titulo({ children, style }) {
   return <Text style={[s.titulo, style]} accessibilityRole="header">{children}</Text>;
 }
 
-export function Texto({ children, style, suave }) {
-  return <Text style={[s.texto, suave && { color: color.suave }, style]}>{children}</Text>;
+export function Subtitulo({ children, style }) {
+  return <Text style={[s.subtitulo, style]} accessibilityRole="header">{children}</Text>;
 }
 
-export function Tarjeta({ children, style, tono }) {
-  return (
-    <View
-      style={[
-        s.tarjeta,
-        tono === 'verde' && { backgroundColor: color.primarioClaro },
-        tono === 'acento' && { backgroundColor: color.acentoClaro },
-        style,
-      ]}
-    >
-      {children}
-    </View>
-  );
+export function Texto({ children, style, suave, ...props }) {
+  return <Text {...props} style={[s.texto, suave && { color: color.suave }, style]}>{children}</Text>;
+}
+
+// Informa y queda plana. Con `flota` indica que se puede tocar.
+export function Tarjeta({ children, style, tono, flota }) {
+  return <View style={[s.tarjeta, tono === 'cielo' && s.cielo, flota && s.flota, style]}>{children}</View>;
 }
 
 export function Boton({ titulo, onPress, variante = 'primario', disabled, style }) {
-  const v = {
-    primario: { bg: color.primario, fg: color.blanco, borde: color.primario },
-    acento: { bg: color.acento, fg: '#3A2412', borde: color.acento },
-    suave: { bg: color.primarioClaro, fg: color.primario, borde: color.primarioClaro },
-    texto: { bg: 'transparent', fg: color.suave, borde: 'transparent' },
-  }[variante];
+  // 'apoyo' es solo para "Me está costando".
+  const fondo = disabled && variante !== 'texto' ? color.inactivo
+    : { primario: color.accion, apoyo: color.apoyo, suave: color.tarjeta, texto: 'transparent' }[variante];
+  const plano = disabled || variante === 'texto';
   return (
     <Pressable
       accessibilityRole="button"
@@ -53,11 +47,12 @@ export function Boton({ titulo, onPress, variante = 'primario', disabled, style 
       disabled={disabled}
       style={({ pressed }) => [
         s.boton,
-        { backgroundColor: v.bg, borderColor: v.borde, opacity: disabled ? 0.45 : pressed ? 0.85 : 1 },
+        { backgroundColor: fondo, opacity: pressed ? 0.85 : 1 },
+        !plano && sombra,
         style,
       ]}
     >
-      <Text style={[s.botonTexto, { color: v.fg }]}>{titulo}</Text>
+      <Text style={[s.botonTexto, plano && s.botonPlano]}>{titulo}</Text>
     </Pressable>
   );
 }
@@ -70,7 +65,7 @@ export function Chip({ texto, activo, onPress }) {
       onPress={onPress}
       style={[s.chip, activo && s.chipActivo]}
     >
-      <Text style={[s.chipTexto, activo && { color: color.blanco }]}>{texto}</Text>
+      <Text style={[s.chipTexto, activo && s.negrita]}>{texto}</Text>
     </Pressable>
   );
 }
@@ -83,7 +78,7 @@ export function Opcion({ titulo, detalle, activo, onPress }) {
       onPress={onPress}
       style={[s.opcion, activo && s.opcionActiva]}
     >
-      <Text style={[s.opcionTitulo, activo && { color: color.primario }]}>{titulo}</Text>
+      <Text style={[s.opcionTitulo, activo && s.negrita]}>{titulo}</Text>
       {detalle ? <Text style={s.opcionDetalle}>{detalle}</Text> : null}
     </Pressable>
   );
@@ -99,10 +94,11 @@ export function Escala({ valor, onCambio, izquierda, derecha }) {
             key={n}
             accessibilityRole="button"
             accessibilityLabel={`${n} de 5`}
+            accessibilityState={{ selected: valor === n }}
             onPress={() => onCambio(n)}
             style={[s.escalaBtn, valor === n && s.escalaBtnActivo]}
           >
-            <Text style={[s.escalaNum, valor === n && { color: color.blanco }]}>{n}</Text>
+            <Text style={[s.escalaNum, valor === n && s.negrita]}>{n}</Text>
           </Pressable>
         ))}
       </View>
@@ -122,67 +118,43 @@ export function Barra({ paso, total }) {
   );
 }
 
+// El borde mide siempre lo mismo para que elegir no mueva el contenido.
+const opcion = { backgroundColor: color.tarjeta, borderWidth: 2, borderColor: color.tarjeta, ...sombra };
+const elegida = { backgroundColor: color.seleccion, borderColor: color.texto };
+
 const s = StyleSheet.create({
   pantalla: { flex: 1, backgroundColor: color.fondo },
-  scroll: { padding: 20, paddingBottom: 40, flexGrow: 1 },
-  titulo: { fontSize: 26, fontWeight: '700', color: color.texto, marginBottom: 6 },
+  scroll: { padding: 24, paddingBottom: 40, flexGrow: 1 },
+  titulo: { fontSize: 32, lineHeight: 38, fontFamily: TITULO, fontWeight: '700', color: color.texto, marginBottom: 8 },
+  subtitulo: { fontSize: 22, lineHeight: 28, fontFamily: TITULO, fontWeight: '700', color: color.texto, marginBottom: 8 },
   texto: { fontSize: 16, lineHeight: 24, color: color.texto },
-  tarjeta: {
-    backgroundColor: color.tarjeta,
-    borderRadius: radio,
-    padding: 18,
-    marginBottom: 14,
-    borderWidth: 1,
-    borderColor: color.borde,
-    ...sombra,
-  },
+  negrita: { fontWeight: '700' },
+  tarjeta: { backgroundColor: color.tarjeta, borderRadius: radio, padding: 20, marginBottom: 16 },
+  cielo: { backgroundColor: color.seleccion },
+  flota: sombra,
   boton: {
     borderRadius: 999,
-    borderWidth: 1,
+    minHeight: 54,
     paddingVertical: 14,
     paddingHorizontal: 22,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  botonTexto: { fontSize: 16, fontWeight: '600', textAlign: 'center' },
-  chip: {
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: color.borde,
-    backgroundColor: color.tarjeta,
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    marginRight: 8,
-    marginBottom: 8,
-  },
-  chipActivo: { backgroundColor: color.primario, borderColor: color.primario },
-  chipTexto: { fontSize: 15, color: color.texto },
-  opcion: {
-    backgroundColor: color.tarjeta,
-    borderRadius: radio,
-    borderWidth: 1.5,
-    borderColor: color.borde,
-    padding: 16,
-    marginBottom: 10,
-  },
-  opcionActiva: { borderColor: color.primario, backgroundColor: color.primarioClaro },
-  opcionTitulo: { fontSize: 16, fontWeight: '600', color: color.texto },
-  opcionDetalle: { fontSize: 14, color: color.suave, marginTop: 2 },
+  botonTexto: { fontSize: 17, fontWeight: '700', textAlign: 'center', color: color.texto },
+  botonPlano: { color: color.suave, fontWeight: '600' },
+  chip: { ...opcion, borderRadius: 999, minHeight: 46, justifyContent: 'center', paddingVertical: 8, paddingHorizontal: 16, marginRight: 10, marginBottom: 12 },
+  chipActivo: elegida,
+  chipTexto: { fontSize: 16, color: color.texto },
+  opcion: { ...opcion, borderRadius: radio, paddingVertical: 16, paddingHorizontal: 20, marginBottom: 12 },
+  opcionActiva: elegida,
+  opcionTitulo: { fontSize: 17, fontWeight: '600', color: color.texto },
+  opcionDetalle: { fontSize: 15, color: color.suave, marginTop: 2 },
   escala: { flexDirection: 'row', justifyContent: 'space-between' },
-  escalaBtn: {
-    width: 54,
-    height: 54,
-    borderRadius: 27,
-    borderWidth: 1.5,
-    borderColor: color.borde,
-    backgroundColor: color.tarjeta,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  escalaBtnActivo: { backgroundColor: color.primario, borderColor: color.primario },
+  escalaBtn: { ...opcion, width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
+  escalaBtnActivo: elegida,
   escalaNum: { fontSize: 18, fontWeight: '600', color: color.texto },
-  escalaEtiquetas: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 },
-  escalaEtiqueta: { fontSize: 13, color: color.suave },
-  barra: { height: 6, backgroundColor: color.borde, borderRadius: 3, overflow: 'hidden' },
-  barraRelleno: { height: 6, backgroundColor: color.primario, borderRadius: 3 },
+  escalaEtiquetas: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 12 },
+  escalaEtiqueta: { fontSize: 14, color: color.suave },
+  barra: { height: 6, backgroundColor: color.inactivo, borderRadius: 3, overflow: 'hidden' },
+  barraRelleno: { height: 6, backgroundColor: color.accion, borderRadius: 3 },
 });

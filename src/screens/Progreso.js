@@ -1,7 +1,8 @@
 import { useTrato } from '../useTrato';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '../components/Letra';
 import Planta from '../components/Planta';
-import { Boton, Escala, Pantalla, Tarjeta, Texto, Titulo } from '../components/ui';
+import { Boton, Escala, Pantalla, Subtitulo, Tarjeta, Texto, Titulo } from '../components/ui';
 import { cambioCalma, diasDesde, logros, puntos, ultimos7 } from '../logic';
 import { color } from '../theme';
 import { useState } from 'react';
@@ -26,7 +27,7 @@ export default function Progreso({ datos, onEspacioMental, onVolver }) {
       <Planta bosqueId={datos.bosqueId} uid={datos.cuentaUid} checkins={datos.checkins} flor={perfil.flor} pts={perfil.flor === 'roble' ? undefined : puntos(datos)} grande />
 
       <Tarjeta>
-        <Text style={s.etiqueta}>ÚLTIMOS 7 DÍAS · ¿CÓMO ESTUVE?</Text>
+        <Subtitulo>Últimos 7 días · ¿Cómo estuve?</Subtitulo>
         <View style={s.fila}>
           {dias.map((d) => (
             <View key={d.fecha} style={s.dia}>
@@ -43,7 +44,7 @@ export default function Progreso({ datos, onEspacioMental, onVolver }) {
       </Tarjeta>
 
       <Tarjeta>
-        <Text style={s.etiqueta}>CUANDO TE ESTÁ COSTANDO</Text>
+        <Subtitulo>Cuando te está costando</Subtitulo>
         {calma ? (
           calma.promedio > 0 ? (
             <Texto>
@@ -61,7 +62,7 @@ export default function Progreso({ datos, onEspacioMental, onVolver }) {
       </Tarjeta>
 
       <Tarjeta>
-        <Text style={s.etiqueta}>ESPACIO MENTAL</Text>
+        <Subtitulo>Espacio mental</Subtitulo>
         {mental.length ? (
           <View style={s.fila}>
             {mental.slice(-6).map((m) => (
@@ -92,12 +93,12 @@ export default function Progreso({ datos, onEspacioMental, onVolver }) {
       </Tarjeta>
 
       <Tarjeta>
-        <Text style={s.etiqueta}>TUS LOGROS</Text>
+        <Subtitulo>Tus logros</Subtitulo>
         {lista.map((l) => (
           <View key={l.id} style={s.logro}>
             <Text style={{ fontSize: 24, opacity: l.ok ? 1 : 0.25 }}>{l.emoji}</Text>
             <Text style={[s.logroTexto, !l.ok && { color: color.suave }]}>{l.texto}</Text>
-            {l.ok ? <Text style={{ color: color.primario, fontWeight: '700' }}>✓</Text> : null}
+            {l.ok ? <Text style={{ color: color.texto, fontWeight: '700' }}>✓</Text> : null}
           </View>
         ))}
       </Tarjeta>
@@ -106,7 +107,6 @@ export default function Progreso({ datos, onEspacioMental, onVolver }) {
 }
 
 const s = StyleSheet.create({
-  etiqueta: { fontSize: 12, letterSpacing: 1, color: color.suave, fontWeight: '600', marginBottom: 12 },
   fila: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
   dia: { alignItems: 'center', flex: 1 },
   punto: {
@@ -119,9 +119,9 @@ const s = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  puntoOn: { borderStyle: 'solid', backgroundColor: color.primarioClaro, borderColor: color.primarioClaro },
+  puntoOn: { borderStyle: 'solid', backgroundColor: color.seleccion, borderColor: color.seleccion },
   diaTexto: { marginTop: 6, fontSize: 12, color: color.suave },
-  barra: { width: 18, borderRadius: 9, backgroundColor: color.primario },
+  barra: { width: 18, borderRadius: 9, backgroundColor: color.accion },
   logro: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8 },
   logroTexto: { flex: 1, fontSize: 15, color: color.texto },
 });

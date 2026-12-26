@@ -1,8 +1,9 @@
 import SelectorTrato from '../components/SelectorTrato';
 import { tratoElegido, OPCIONES_TRATO } from '../trato-personal';
 import { useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { Boton, Chip, Pantalla, Tarjeta, Texto, Titulo } from '../components/ui';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../components/Letra';
+import { Boton, Chip, Pantalla, Subtitulo, Tarjeta, Texto, Titulo } from '../components/ui';
 import { ESTILOS, FLORES, SLOTS } from '../content';
 import { horaTexto } from '../logic';
 import { color } from '../theme';
@@ -52,8 +53,8 @@ export default function Ajustes({
 
   return (
     <Pantalla>
-      <Titulo>Perfil</Titulo>
-      {onVerProgreso ? <Boton titulo="Mi progreso" variante="suave" onPress={onVerProgreso} /> : null}
+      <Titulo style={{ marginBottom: 16 }}>Perfil</Titulo>
+      {onVerProgreso ? <Boton titulo="Mi progreso" variante="suave" style={{ marginBottom: 16 }} onPress={onVerProgreso} /> : null}
       <Texto suave style={{ marginBottom: 16 }}>Hola, {perfil.nombre}. Aquí decides cómo te acompañamos.</Texto>
 
       <Tarjeta>
@@ -66,7 +67,7 @@ export default function Ajustes({
 
       {nubeActiva ? (
         <Tarjeta>
-          <Text style={s.etiqueta}>MI CUENTA</Text>
+          <Subtitulo>Mi cuenta</Subtitulo>
           {usuario ? (
             <>
               <Texto style={{ marginBottom: 4 }}>{usuario.email}</Texto>
@@ -85,7 +86,7 @@ export default function Ajustes({
       ) : null}
 
       <Tarjeta>
-        <Text style={s.etiqueta}>RECORDATORIOS</Text>
+        <Subtitulo>Recordatorios</Subtitulo>
         <Texto suave style={{ fontSize: 14, marginBottom: 8 }}>
           Son invitaciones. Elige cuáles y a qué hora; apágalos cuando quieras.
         </Texto>
@@ -105,11 +106,11 @@ export default function Ajustes({
                 <Text style={s.recNombre}>{slot.nombre}</Text>
                 <Text style={s.recDetalle}>{slot.titulo}</Text>
               </View>
-              <Pressable onPress={() => mover(r.id, -30)} accessibilityRole="button" accessibilityLabel="30 minutos antes" style={s.paso}>
+              <Pressable onPress={() => mover(r.id, -30)} accessibilityRole="button" accessibilityLabel="30 minutos antes" hitSlop={5} style={s.paso}>
                 <Text style={s.pasoTexto}>−</Text>
               </Pressable>
               <Text style={s.hora}>{horaTexto(r.h, r.m)}</Text>
-              <Pressable onPress={() => mover(r.id, 30)} accessibilityRole="button" accessibilityLabel="30 minutos después" style={s.paso}>
+              <Pressable onPress={() => mover(r.id, 30)} accessibilityRole="button" accessibilityLabel="30 minutos después" hitSlop={5} style={s.paso}>
                 <Text style={s.pasoTexto}>+</Text>
               </Pressable>
             </View>
@@ -118,7 +119,7 @@ export default function Ajustes({
       </Tarjeta>
 
       <Tarjeta>
-        <Text style={s.etiqueta}>ESTILO DE FRASES</Text>
+        <Subtitulo>Estilo de frases</Subtitulo>
         <View style={s.chips}>
           {ESTILOS.map((e) => (
             <Chip key={e.id} texto={e.texto} activo={perfil.estilo === e.id} onPress={() => onCambiarPerfil({ estilo: e.id })} />
@@ -127,7 +128,7 @@ export default function Ajustes({
       </Tarjeta>
 
       <Tarjeta>
-        <Text style={s.etiqueta}>{perfil.flor === 'roble' ? 'MI ÁRBOL' : 'MI FLOR'}</Text>
+        <Subtitulo>{perfil.flor === 'roble' ? 'Mi árbol' : 'Mi flor'}</Subtitulo>
         {perfil.flor === 'roble' ? (
           <>
             <BellotaRoble size={140} etiqueta />
@@ -143,21 +144,21 @@ export default function Ajustes({
       </Tarjeta>
 
       <Tarjeta>
-        <Text style={s.etiqueta}>TUS DATOS</Text>
+        <Subtitulo>Tus datos</Subtitulo>
         <Texto suave style={{ fontSize: 14, marginBottom: 12 }}>
           Todo se guarda solo en este teléfono. No guardamos peso, medidas, fotos ni calorías.
         </Texto>
         {confirmar ? (
           <>
             <Texto style={{ marginBottom: 10 }}>
-              {usuario
-                ? 'Se borrarán tus respuestas, check-ins y tu planta, también los guardados en la nube, y se cerrará tu sesión. Esto no se puede deshacer. ¿Seguro?'
-                : 'Se borrarán tus respuestas, check-ins y tu planta. Esto no se puede deshacer. ¿Seguro?'}
+              Al borrar tus datos se borrará también tu progreso dentro de la app, eso incluye tus check-in y anotaciones.
             </Texto>
-            {errorBorrar ? <Texto style={{ color: '#A33A2A', marginBottom: 10 }}>{errorBorrar}</Texto> : null}
+            <Texto style={{ marginBottom: 16 }}>
+              {usuario ? 'También se borrará la copia en la nube y se cerrará tu sesión. ' : ''}Esto no se puede deshacer.
+            </Texto>
+            {errorBorrar ? <Texto style={{ color: color.error, marginBottom: 10 }}>{errorBorrar}</Texto> : null}
             <Boton
-              titulo="Sí, borrar todo"
-              variante="acento"
+              titulo="Sí, borrar"
               onPress={async () => {
                 setErrorBorrar('');
                 try {
@@ -167,7 +168,7 @@ export default function Ajustes({
                 }
               }}
             />
-            <Boton titulo="Mejor no" variante="texto" onPress={() => { setConfirmar(false); setErrorBorrar(''); }} />
+            <Boton titulo="No borrar" variante="suave" style={{ marginTop: 12 }} onPress={() => { setConfirmar(false); setErrorBorrar(''); }} />
           </>
         ) : (
           <Boton titulo="Borrar todos mis datos" variante="suave" onPress={() => setConfirmar(true)} />
@@ -183,8 +184,7 @@ export default function Ajustes({
 }
 
 const s = StyleSheet.create({
-  etiqueta: { fontSize: 12, letterSpacing: 1, color: color.suave, fontWeight: '600', marginBottom: 10 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap' },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 6 },
   recordatorio: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, gap: 8 },
   recNombre: { fontSize: 16, fontWeight: '600', color: color.texto },
   recDetalle: { fontSize: 13, color: color.suave },
@@ -193,14 +193,14 @@ const s = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: color.primarioClaro,
+    backgroundColor: color.seleccion,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  pasoTexto: { fontSize: 20, color: color.primario, fontWeight: '700', lineHeight: 22 },
-  interruptor: { width: 46, height: 28, borderRadius: 14, backgroundColor: color.borde, padding: 3, justifyContent: 'center' },
-  interruptorOn: { backgroundColor: color.primario },
-  bola: { width: 22, height: 22, borderRadius: 11, backgroundColor: color.blanco },
+  pasoTexto: { fontSize: 20, color: color.texto, fontWeight: '700', lineHeight: 22 },
+  interruptor: { width: 46, height: 28, borderRadius: 14, backgroundColor: color.contorno, padding: 3, justifyContent: 'center' },
+  interruptorOn: { backgroundColor: color.texto },
+  bola: { width: 22, height: 22, borderRadius: 11, backgroundColor: color.tarjeta },
   bolaOn: { alignSelf: 'flex-end' },
   aviso: { fontSize: 13, textAlign: 'center', marginTop: 4 },
 });

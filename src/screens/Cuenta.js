@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { Boton, Pantalla, Tarjeta, Texto, Titulo } from '../components/ui';
+import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Text, TextInput } from '../components/Letra';
+import { Boton, Pantalla, Subtitulo, Tarjeta, Texto, Titulo } from '../components/ui';
 import { entrar, recuperar, registrar } from '../cuenta';
 import { correoValido, mensajeError } from '../errores';
 import { color } from '../theme';
@@ -87,12 +88,12 @@ export default function Cuenta({ usuario, estadoSync, conflicto, onCerrar, onSal
         <Titulo>Mi cuenta</Titulo>
         <Texto suave style={{ marginBottom: 14 }}>{usuario.email}</Texto>
 
-        <Tarjeta tono="verde">
+        <Tarjeta tono="cielo">
           <Texto style={{ fontWeight: '600' }}>{sync}</Texto>
           <Texto suave style={{ fontSize: 14, marginTop: 4 }}>
             Tu progreso queda guardado para que no se pierda si cambias de teléfono.
           </Texto>
-          {pista ? <Texto style={{ fontSize: 14, marginTop: 8, color: '#A33A2A' }}>{pista}</Texto> : null}
+          {pista ? <Texto style={{ fontSize: 14, marginTop: 8, color: color.error }}>{pista}</Texto> : null}
         </Tarjeta>
         <Boton titulo="Sincronizar ahora" variante="suave" onPress={onSincronizar} style={{ marginBottom: 10 }} />
         {estadoSync.codigo === 'sync/profile-conflict' ? (
@@ -113,7 +114,7 @@ export default function Cuenta({ usuario, estadoSync, conflicto, onCerrar, onSal
         <Boton titulo="Cerrar sesión" variante="suave" onPress={onSalir} style={{ marginBottom: 20 }} />
 
         <Tarjeta>
-          <Text style={s.etiqueta}>ELIMINAR MI CUENTA</Text>
+          <Subtitulo>Eliminar mi cuenta</Subtitulo>
           <Texto suave style={{ fontSize: 14, marginBottom: 12 }}>
             Borra tu cuenta y todo lo guardado en la nube. Tus datos seguirán en este teléfono hasta que los borres
             desde Ajustes.
@@ -131,7 +132,7 @@ export default function Cuenta({ usuario, estadoSync, conflicto, onCerrar, onSal
                 autoCapitalize="none"
               />
               {error ? <Text style={s.error}>{error}</Text> : null}
-              <Boton titulo="Sí, eliminar mi cuenta" variante="acento" disabled={cargando || !claveBorrar} onPress={borrar} style={{ marginTop: 12 }} />
+              <Boton titulo="Sí, eliminar mi cuenta" variante="primario" disabled={cargando || !claveBorrar} onPress={borrar} style={{ marginTop: 12 }} />
               <Boton titulo="Mejor no" variante="texto" onPress={() => setConfirmarBorrar(false)} />
             </>
           ) : (
@@ -158,7 +159,7 @@ export default function Cuenta({ usuario, estadoSync, conflicto, onCerrar, onSal
         </Texto>
 
         {conflicto ? (
-          <Tarjeta tono="acento">
+          <Tarjeta tono="cielo">
             <Texto>
               Este teléfono ya tiene datos de otra cuenta. Para proteger tu privacidad no los mezclamos. Si quieres
               usar esta cuenta aquí, borra primero los datos locales desde Ajustes.
@@ -233,20 +234,19 @@ export default function Cuenta({ usuario, estadoSync, conflicto, onCerrar, onSal
 }
 
 const s = StyleSheet.create({
-  volver: { color: color.primario, fontSize: 16, fontWeight: '600' },
-  etiqueta: { fontSize: 12, letterSpacing: 1, color: color.suave, fontWeight: '600', marginBottom: 10 },
+  volver: { color: color.texto, fontSize: 16, fontWeight: '600' },
   input: {
     backgroundColor: color.tarjeta,
     borderWidth: 1.5,
-    borderColor: color.borde,
-    borderRadius: 14,
+    borderColor: color.contorno,
+    borderRadius: 20,
     paddingHorizontal: 16,
     paddingVertical: 14,
     fontSize: 16,
     color: color.texto,
   },
-  error: { color: '#A33A2A', marginTop: 10, fontSize: 14 },
-  aviso: { color: color.primario, marginTop: 10, fontSize: 14 },
+  error: { color: color.error, marginTop: 10, fontSize: 14 },
+  aviso: { color: color.texto, marginTop: 10, fontSize: 14 },
   enlaces: { marginTop: 8 },
   legal: { fontSize: 13, textAlign: 'center', marginTop: 16 },
 });

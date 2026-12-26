@@ -1,12 +1,13 @@
 import { useTrato } from '../useTrato';
 import { useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { Boton, Chip, Pantalla, Texto, Titulo } from '../components/ui';
+import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Text, TextInput } from '../components/Letra';
+import { Boton, Chip, Pantalla, Subtitulo, Texto, Titulo } from '../components/ui';
 import { EMOCIONES_CHECKIN, INTENSIDADES_CHECKIN, NECESIDADES_CHECKIN } from '../content/checkin';
 import { relojBosque } from '../reloj-bosque';
 import { nuevoId } from '../fusion';
 import { validarCalendario } from '../contrato-bosque';
-import { color } from '../theme';
+import { color, sombra } from '../theme';
 import CuidadoCheckin from '../components/CuidadoCheckin';
 
 export default function CheckIn({ onGuardar, onCerrar, onAbrirCuidado }) {
@@ -59,7 +60,7 @@ export default function CheckIn({ onGuardar, onCerrar, onAbrirCuidado }) {
         </Pressable>
         <Titulo>Check-in</Titulo>
         <Texto suave>Contenido y colores provisionales · en revisión clínica</Texto>
-        <Texto style={s.pregunta}>¿Cómo estoy?</Texto>
+        <Subtitulo style={s.pregunta}>¿Cómo estoy?</Subtitulo>
         <View style={s.emociones}>
           {EMOCIONES_CHECKIN.map((e) => (
             <Pressable key={e.id} accessibilityRole="radio" accessibilityLabel={t(e.texto)}
@@ -70,16 +71,16 @@ export default function CheckIn({ onGuardar, onCerrar, onAbrirCuidado }) {
             </Pressable>
           ))}
         </View>
-        <Texto style={s.pregunta}>¿Con qué intensidad?</Texto>
+        <Subtitulo style={s.pregunta}>¿Con qué intensidad?</Subtitulo>
         <View style={s.chips}>
           {INTENSIDADES_CHECKIN.map((i) => <Chip key={i.valor} texto={i.texto} activo={intensidad === i.valor} onPress={() => { if (!ocupado.current) setIntensidad(i.valor); }} />)}
         </View>
-        <Texto style={s.pregunta}>¿Qué necesito?</Texto>
+        <Subtitulo style={s.pregunta}>¿Qué necesito?</Subtitulo>
         <Texto suave>Elige una opción.</Texto>
         <View style={s.chips}>
           {NECESIDADES_CHECKIN.map((n) => <Chip key={n.id} texto={n.texto} activo={necesidad === n.id} onPress={() => { if (!ocupado.current) setNecesidad(n.id); }} />)}
         </View>
-        <Texto style={s.pregunta}>¿Cómo me puedo cuidar ahora?</Texto>
+        <Subtitulo style={s.pregunta}>¿Cómo me puedo cuidar ahora?</Subtitulo>
         <TextInput accessibilityLabel="Cómo me puedo cuidar ahora, opcional" style={s.input}
           value={cuidado} onChangeText={setCuidado} editable={!guardando}
           placeholder="Si quieres, escríbelo aquí (opcional)" placeholderTextColor={color.suave}
@@ -93,12 +94,12 @@ export default function CheckIn({ onGuardar, onCerrar, onAbrirCuidado }) {
 
 const s = StyleSheet.create({
   hero: { fontSize: 64, textAlign: 'center', marginTop: 30, marginBottom: 10 },
-  volver: { color: color.primario, fontSize: 16, fontWeight: '600' },
-  pregunta: { fontSize: 18, fontWeight: '600', marginTop: 18, marginBottom: 10 },
-  emociones: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  emocion: { width: '47%', flexGrow: 1, alignItems: 'center', padding: 12, minHeight: 82, borderRadius: 16, borderWidth: 1.5, borderColor: color.borde, backgroundColor: color.tarjeta },
-  elegida: { borderColor: color.primario, backgroundColor: color.primarioClaro },
+  volver: { color: color.texto, fontSize: 16, fontWeight: '600' },
+  pregunta: { marginTop: 22, marginBottom: 10 },
+  emociones: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  emocion: { width: '47%', flexGrow: 1, alignItems: 'center', padding: 12, minHeight: 82, borderRadius: 16, borderWidth: 2, borderColor: color.tarjeta, backgroundColor: color.tarjeta, ...sombra },
+  elegida: { borderColor: color.texto, backgroundColor: color.seleccion },
   etiqueta: { fontSize: 16, color: color.texto, marginTop: 4, textAlign: 'center' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 8 },
-  input: { backgroundColor: color.tarjeta, borderWidth: 1.5, borderColor: color.borde, borderRadius: 14, padding: 14, minHeight: 80, fontSize: 16, color: color.texto, textAlignVertical: 'top' },
+  input: { backgroundColor: color.tarjeta, borderWidth: 1.5, borderColor: color.contorno, borderRadius: 20, padding: 14, minHeight: 80, fontSize: 16, color: color.texto, textAlignVertical: 'top' },
 });
