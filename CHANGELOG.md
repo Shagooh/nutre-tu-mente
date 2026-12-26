@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1 · 26 de diciembre de 2026
+
+- Al recargar la página de Mi cuenta ya no aparece un instante el formulario de entrada antes de mostrar la sesión.
+- Al final de Perfil se muestra la versión de la app.
+
 ## 2.0.0 · 26 de diciembre de 2026
 
 Primera versión con la marca Amía. Cambia el formato de los datos y necesita las reglas de Firestore actuales: la 1.0.0 no

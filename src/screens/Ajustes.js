@@ -8,6 +8,7 @@ import { ESTILOS, FLORES, SLOTS } from '../content';
 import { alternarEstilo, estilosDe } from '../preferencias';
 import { horaTexto } from '../logic';
 import { color } from '../theme';
+import { version } from '../../package.json';
 import BellotaRoble from '../components/BellotaRoble';
 
 export default function Ajustes({
@@ -190,6 +191,8 @@ export default function Ajustes({
         Amía no diagnostica ni reemplaza la atención de un profesional. Si estás en crisis, contacta a un
         profesional de salud o a los servicios de emergencia de tu país.
       </Texto>
+
+      <Texto suave style={s.version} testID="version-app">Amía · versión {version}</Texto>
     </Pantalla>
   );
 }
@@ -214,4 +217,5 @@ const s = StyleSheet.create({
   bola: { width: 22, height: 22, borderRadius: 11, backgroundColor: color.tarjeta },
   bolaOn: { alignSelf: 'flex-end' },
   aviso: { fontSize: 13, textAlign: 'center', marginTop: 4 },
+  version: { fontSize: 12, textAlign: 'center', marginTop: 16, marginBottom: 8 },
 });
