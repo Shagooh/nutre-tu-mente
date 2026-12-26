@@ -15,7 +15,7 @@
 - [x] 2.7 Escribir los pasos de publicación de reglas y de vuelta atrás.
 
 ## 3. Publicación de reglas
-- [ ] 3.1 [AUTORIZACIÓN] Publicar las reglas en staging y comprobar un perfil antiguo y uno nuevo. No empezar a ofrecer las opciones antes de este paso.
+- [x] 3.1 [AUTORIZACIÓN] Publicar las reglas en staging: publicadas con autorización y leídas de nuevo (idénticas al repositorio); la usuaria confirmó la sincronización en la app. La prueba con datos anteriores en otro teléfono sigue en 6.4.
 
 ## 4. Entrega B: opciones y textos
 - [ ] 4.1 Añadir "Otro" y su texto al segundo paso, con vuelta atrás y error de guardado (depende de 1.2).

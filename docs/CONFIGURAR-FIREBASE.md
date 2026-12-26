@@ -3,11 +3,15 @@
 La app ya está preparada. Sin configuración funciona solo en el teléfono, sin cuentas ni nube.
 Cuando pegues los datos de tu proyecto, aparecen automáticamente el login y la sincronización.
 
-Haz esto **primero con un proyecto de pruebas** (`nutre-tu-mente-staging`) y deja el de producción para después.
+> **El proyecto de pruebas ya existe. No crees otro.** Su identificador empieza por `nutre-tu-mente-stg-` y termina en un
+> código. El valor exacto está en GitHub: **Settings → Secrets and variables → Actions → Variables →
+> `EXPO_PUBLIC_FIREBASE_PROJECT_ID`** (sin `PROD_`). Puede haber proyectos con nombres parecidos, como
+> `nutre-tu-mente-staging` (que también es el nombre usado en Sentry), y la app **no** los usa.
+> Los pasos 1 a 3 solo hacen falta si algún día se crea un proyecto nuevo.
 
 ## 1. Crear el proyecto (gratis, plan Spark)
 1. Entra a <https://console.firebase.google.com> con tu cuenta de Google → **Agregar proyecto**.
-2. Nombre: `nutre-tu-mente-staging`.
+2. Elige un nombre y **anota el ID del proyecto** que asigna Firebase: puede ser distinto del nombre, y es el que cuenta.
 3. Cuando pregunte por **Google Analytics, desactívalo** (la app maneja datos sensibles y no necesita analítica).
 
 ## 2. Activar el login
@@ -27,15 +31,26 @@ En **Configuración → Dominios autorizados** añade los dominios desde donde s
 Las reglas están en [`firestore.rules`](../firestore.rules). Garantizan que cada persona solo ve sus propios datos y que
 no se puede guardar peso, calorías ni fotos.
 
+La pipeline **no** publica las reglas. Hay que hacerlo a mano cada vez que cambie `firestore.rules`, y **antes** de publicar
+la app que las necesita.
+
+1. Comprueba el proyecto: el identificador que aparece en la dirección de la consola, después de `/project/`, debe ser igual a
+   la variable `EXPO_PUBLIC_FIREBASE_PROJECT_ID` (staging) o `PROD_EXPO_PUBLIC_FIREBASE_PROJECT_ID` (producción).
+2. Si no puedes abrir ese proyecto, estás con otra cuenta de Google o te falta acceso. No publiques en uno parecido.
+3. Publica de una de estas dos formas:
+
 - **Desde la consola:** Firestore → pestaña **Reglas** → pega el contenido de `firestore.rules` → **Publicar**.
 - **O con la línea de comandos:**
   ```bash
   npx firebase-tools login
+  npx firebase-tools projects:list      # debe aparecer el proyecto exacto
   npx firebase-tools deploy --only firestore:rules --project TU_PROYECTO
   ```
 
-> Estas reglas no se han probado contra un proyecto real. Pruébalas en **Reglas → Simulador de reglas**
-> (ver "Cómo comprobar que funciona").
+4. En la app, con una cuenta de prueba: **Perfil → Administrar mi cuenta → Sincronizar ahora** debe decir "Todo guardado en la
+   nube". Si dice "Firestore rechazó el guardado", las reglas activas en el proyecto de la app no son las actuales.
+
+Las reglas se prueban en un emulador con `npm run test:rules` (ver también "Cómo comprobar que funciona").
 
 ## 5. Obtener la configuración de la app
 **Configuración del proyecto (engranaje) → Tus apps → Web (`</>`)** → registra la app (sin Hosting) y copia el

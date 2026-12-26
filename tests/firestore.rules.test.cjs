@@ -217,3 +217,23 @@ test('perfil: listas de momentos y estilos acotadas, y formato anterior admitido
     await assertFails(guardar(cambios));
   }
 });
+
+test('perfil completo, tal como lo guarda la app: se crea y se actualiza dentro del límite de las reglas', async () => {
+  const a = db('A');
+  await setDoc(control(a), activo);
+  const ref = doc(a, 'users/A');
+  const anterior = {
+    nombre: 'Prueba', objetivo: 'paz', momento: 'tarde', estilo: 'autocuidado', flor: 'roble', trato: 'femenino',
+    recordatorios: ['manana', 'mediodia', 'tarde', 'noche'].map((id) => ({ id, h: 8, m: 30, activo: true })),
+    consentimiento: '2026-12-25', creado: '2026-12-25',
+  };
+  const completo = { ...anterior, momentos: ['manana', 'mediodia', 'tarde', 'noche'], estilos: ['motivacional', 'autocuidado'], avisoRegreso: true };
+  const documento = (perfil, revision) => ({
+    perfil, revision, generacion: 'g1', ultimaOperacion: 'op-' + revision, retornos: 1, lecciones: ['hambre-emocional', 'pausa'],
+    perfilActualizado: '2026-12-25T12:00:00.000Z', actualizado: serverTimestamp(),
+  });
+  await assertSucceeds(setDoc(ref, documento(anterior, 1)));
+  await assertSucceeds(setDoc(ref, documento(completo, 2)));
+  await assertSucceeds(setDoc(ref, documento({ ...completo, estilos: ['afirmaciones'] }, 3)));
+  await assertFails(setDoc(ref, documento({ ...completo, peso: 60 }, 4)));
+});
