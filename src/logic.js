@@ -13,9 +13,11 @@ export const horaTexto = (h, m) => `${dos(h)}:${dos(m)}`;
 const diaDelAnio = (d = new Date()) =>
   Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
 
-export function fraseDelDia(estilo = 'autocuidado') {
-  const lista = FRASES[estilo] || FRASES.autocuidado;
-  return lista[diaDelAnio() % lista.length];
+// Acepta un estilo o una lista. Con dos, alterna el estilo cada día y recorre cada lista entera antes de repetir.
+export function fraseDelDia(estilo = 'autocuidado', dia = diaDelAnio()) {
+  const estilos = [].concat(estilo);
+  const lista = FRASES[estilos[dia % estilos.length]] || FRASES.autocuidado;
+  return lista[Math.floor(dia / estilos.length) % lista.length];
 }
 
 export function saludo() {

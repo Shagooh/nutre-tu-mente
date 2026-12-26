@@ -1,7 +1,7 @@
 import { Fragment, useState } from 'react';
 import { AccessibilityInfo, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { ANIMOS, NECESIDADES } from '../content';
-import { EMOCIONES_CHECKIN, INTENSIDADES_CHECKIN, NECESIDADES_CHECKIN } from '../content/checkin';
+import { EMOCIONES_CHECKIN, INTENSIDADES_CHECKIN, necesidadCheckin } from '../content/checkin';
 import { diaDelBosque } from '../contrato-bosque';
 import { diaEnPalabras } from '../fechas';
 import { color } from '../theme';
@@ -61,7 +61,8 @@ function DetalleDia({ hoja, registros, onAbrirCuidado }) {
         <Subtitulo>{diaEnPalabras(hoja.fecha)}</Subtitulo>
         {elegido ? <>
           <Texto>Emoción: {t(emocion?.texto)} · Intensidad: {INTENSIDADES_CHECKIN.find((i) => i.valor === hoja.intensidad)?.texto}</Texto>
-          <Texto>Necesidad: {NECESIDADES_CHECKIN.find((n) => n.id === hoja.necesidad)?.texto}</Texto>
+          <Texto>Necesidad: {necesidadCheckin(hoja.necesidad)?.texto}</Texto>
+          {elegido.necesidadTexto ? <Texto>Lo que necesitabas: {elegido.necesidadTexto}</Texto> : null}
           {elegido.cuidado ? <Texto>Cuidado que escribiste: {elegido.cuidado}</Texto> : null}
         </> : registros.map((c) => {
           const animo = ANIMOS.find((a) => a.valor === c.animo);

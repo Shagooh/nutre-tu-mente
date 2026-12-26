@@ -3,16 +3,16 @@
 ## 1. Decisiones
 - [ ] 1.1 [EQUIPO CLÍNICO] Registrar el texto aprobado del aviso semanal.
 - [ ] 1.2 [EQUIPO CLÍNICO] Confirmar la respuesta de "Otro" y si el texto libre necesita un acceso a ayuda.
-- [ ] 1.3 [PRODUCTO] Confirmar un solo aviso a la semana y la tarjeta de regreso en Inicio.
+- [x] 1.3 [PRODUCTO] Confirmar un solo aviso a la semana y la tarjeta de regreso en Inicio: aprobado con la propuesta el 25-12-2026.
 
 ## 2. Entrega A: lectura, contratos y reglas
-- [ ] 2.1 Aceptar `otro` y `necesidadTexto` en los contratos del check-in, sin ofrecerlos todavía, con pruebas de registros antiguos e inválidos.
-- [ ] 2.2 Mostrar "Otro" y su texto en Mi bosque.
-- [ ] 2.3 Añadir lectura, orden y validación de `momentos`, `estilos` y `avisoRegreso`, con respaldo en los campos antiguos.
-- [ ] 2.4 Probar la fusión de perfiles: antiguo con nuevo, misma lista en otro orden y conflicto real.
-- [ ] 2.5 Ampliar las reglas de Firestore y sus pruebas en el emulador, incluidos los rechazos.
-- [ ] 2.6 Comprobar que los reportes de errores no incluyen el texto libre.
-- [ ] 2.7 Escribir los pasos de publicación de reglas y de vuelta atrás.
+- [x] 2.1 Aceptar `otro` y `necesidadTexto` en los contratos del check-in, sin ofrecerlos todavía, con pruebas de registros antiguos e inválidos.
+- [x] 2.2 Mostrar "Otro" y su texto en Mi bosque.
+- [x] 2.3 Añadir lectura, orden y validación de `momentos`, `estilos` y `avisoRegreso`, con respaldo en los campos antiguos.
+- [x] 2.4 Probar la fusión de perfiles: antiguo con nuevo, misma lista en otro orden y conflicto real.
+- [x] 2.5 Ampliar las reglas de Firestore y sus pruebas en el emulador, incluidos los rechazos.
+- [x] 2.6 Comprobar que los reportes de errores no incluyen el texto libre.
+- [x] 2.7 Escribir los pasos de publicación de reglas y de vuelta atrás.
 
 ## 3. Publicación de reglas
 - [ ] 3.1 [AUTORIZACIÓN] Publicar las reglas en staging y comprobar un perfil antiguo y uno nuevo. No empezar a ofrecer las opciones antes de este paso.

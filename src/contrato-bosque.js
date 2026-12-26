@@ -9,12 +9,18 @@ export function fechaBosqueValida(fecha) {
 }
 export const identidadBosqueValida = (id) => typeof id === 'string' && /^[A-Za-z0-9-]{1,80}$/.test(id);
 
+// Opcional y solo con "Otro": sin espacios sobrantes y hasta 280 caracteres. Las reglas de Firestore exigen lo mismo.
+export const MAX_NECESIDAD_TEXTO = 280;
+const necesidadTextoValido = (c) => !Object.hasOwn(c, 'necesidadTexto') || (c.necesidad === 'otro'
+  && typeof c.necesidadTexto === 'string' && c.necesidadTexto.length > 0 && c.necesidadTexto.length <= MAX_NECESIDAD_TEXTO
+  && c.necesidadTexto === c.necesidadTexto.trim());
+
 // La versión 1 amplía únicamente el calendario. No activa diagnóstico ni datos clínicos V1.
 export function validarCalendario(c) {
   if (![VERSION_CALENDARIO, 2].includes(c?.schemaVersion) || !fechaBosqueValida(c.diaBosque)) return false;
-  if (c.schemaVersion === 2 && (!esCheckinEmocional(c)
+  if (c.schemaVersion === 2 && (!esCheckinEmocional(c) || !necesidadTextoValido(c)
     || !Object.keys(c).every((key) => ['schemaVersion', 'id', 'fecha', 'hora', 'diaBosque', 'instante',
-      'emocion', 'intensidad', 'necesidad', 'cuidado', '_s', '_captura', '_confirmadoMs'].includes(key))
+      'emocion', 'intensidad', 'necesidad', 'necesidadTexto', 'cuidado', '_s', '_captura', '_confirmadoMs'].includes(key))
     || !/^[A-Za-z0-9_-]{1,128}$/.test(c.id)
     || !fechaBosqueValida(c.fecha) || !/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(c.hora)
     || ('animo' in c) || ('necesidades' in c)

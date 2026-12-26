@@ -34,6 +34,10 @@ export const NECESIDADES_CHECKIN = [
   ['no-se', 'No sé', 'Partamos por respirar un minuto y después vemos.', ['respira-1-min']],
 ].map(([id, texto, accion, destinos]) => pieza({ id, texto, accion, destinos }));
 
+// Se lee en registros guardados, pero la pantalla aún no la ofrece. Sin acción: el equipo clínico no ha entregado una.
+export const NECESIDAD_OTRO = { id: 'otro', texto: 'Otro', accion: null, destinos: [] };
+export const necesidadCheckin = (id) => [...NECESIDADES_CHECKIN, NECESIDAD_OTRO].find((n) => n.id === id);
+
 export const RESPUESTAS_ESPECIALES = [
   ['ansiosa-comer', ['ansiosa', 'estresada'], 'comer', 'Primero respiremos un minuto. Después, si sigue el hambre, la miramos juntas.', ['respira-1-min', 'tengo-hambre']],
   ['cansada-comer', ['cansada'], 'comer', 'A veces el cansancio se disfraza de hambre. ¿Comiste hace poco?', ['tengo-hambre']],
@@ -53,7 +57,7 @@ export const APOYO_INTENSIDAD = pieza({ texto: 'Si lo necesitas, te acompaño un
 // La pantalla deberá comprobar aprobación y disponibilidad antes de mostrar texto o enlaces.
 export function respuestaCheckin(emocionId, necesidadId, intensidad) {
   const emocion = EMOCIONES_CHECKIN.find((e) => e.id === emocionId);
-  const necesidad = NECESIDADES_CHECKIN.find((n) => n.id === necesidadId);
+  const necesidad = necesidadCheckin(necesidadId);
   if (!emocion || !necesidad || !INTENSIDADES_CHECKIN.some((i) => i.valor === intensidad)) return null;
   const especial = RESPUESTAS_ESPECIALES.find((r) => r.emociones.includes(emocionId) && r.necesidad === necesidadId);
   const respuesta = especial || necesidad;

@@ -183,3 +183,37 @@ test('check-in emocional admite solo emoción estable, intensidad 1–3 y una ne
   await updateDoc(control(a), { estado: 'eliminando', operacion: 'borrar' });
   await assertFails(setDoc(doc(a, 'users/A/checkins/id2'), { ...emocional, id: 'id2' }));
 });
+
+test('necesidad propia: "Otro" con texto opcional, acotado y solo con esa opción', async () => {
+  const a = db('A');
+  await setDoc(control(a), activo);
+  const { animo, necesidades, ...base } = checkin();
+  const otro = { ...base, schemaVersion: 2, emocion: 'ansiosa', intensidad: 3, necesidad: 'otro' };
+  for (const cambios of [{ necesidadTexto: '' }, { necesidadTexto: ' Silencio' }, { necesidadTexto: 'x'.repeat(281) },
+    { necesidadTexto: 3 }, { necesidadTexto: null }, { necesidad: 'descansar', necesidadTexto: 'Silencio' }]) {
+    await assertFails(setDoc(registro(a), { ...otro, ...cambios }));
+  }
+  await assertFails(setDoc(registro(a), { ...checkin(), necesidadTexto: 'Silencio' }));
+  await assertSucceeds(setDoc(registro(a), otro));
+  await assertSucceeds(setDoc(doc(a, 'users/A/checkins/id2'), { ...otro, id: 'id2', necesidadTexto: 'x'.repeat(280) }));
+  await assertFails(getDoc(doc(db('B'), 'users/A/checkins/id2')));
+  await assertFails(updateDoc(registro(a), { necesidadTexto: 'Silencio' }));
+});
+
+test('perfil: listas de momentos y estilos acotadas, y formato anterior admitido', async () => {
+  const a = db('A');
+  await setDoc(control(a), activo);
+  const ref = doc(a, 'users/A');
+  const perfil = { nombre: 'A', recordatorios: [], momento: 'tarde', estilo: 'autocuidado' };
+  let revision = 0;
+  const guardar = (cambios) => setDoc(ref, { perfil: { ...perfil, ...cambios }, retornos: 0, lecciones: [], perfilActualizado: '2026-12-25', revision: revision + 1, generacion: 'g1', actualizado: serverTimestamp() });
+  for (const cambios of [{}, { momentos: ['manana', 'mediodia', 'tarde', 'noche'], estilos: ['motivacional', 'afirmaciones'], avisoRegreso: true }, { estilos: ['autocuidado'], avisoRegreso: false }]) {
+    await assertSucceeds(guardar(cambios));
+    revision += 1;
+  }
+  for (const cambios of [{ momentos: [] }, { momentos: ['madrugada'] }, { momentos: ['tarde', 'tarde'] }, { momentos: 'tarde' },
+    { estilos: ['motivacional', 'autocuidado', 'afirmaciones'] }, { estilos: ['calma'] }, { estilos: [] }, { estilos: null },
+    { avisoRegreso: 'si' }, { avisoRegreso: null }]) {
+    await assertFails(guardar(cambios));
+  }
+});
