@@ -1,6 +1,21 @@
 # Changelog
 
-## Sin publicar · 11 de noviembre de 2026
+## 2.0.0 · 26 de diciembre de 2026
+
+Primera versión con la marca Amía. Cambia el formato de los datos y necesita las reglas de Firestore actuales: la 1.0.0 no
+puede sincronizar con ellas.
+
+- Marca, colores y letra nuevos, y preferencia de trato: él, ella o neutro.
+- Inicio con el abrazo y "Me está costando" siempre a mano. Check-in en tres pasos: emoción, necesidad y cuidado.
+- Mi bosque por días, con el detalle de cada registro, y árbol simple en Progreso.
+- Varios momentos difíciles, uno o dos estilos de frases y enlace a la lección cuando el hambre es emocional.
+- Mensaje al volver después de unos días, sin contar la ausencia.
+- Reporte de errores sin datos personales, solo con consentimiento.
+
+Pendiente: "Otro" en el check-in y el aviso semanal, que esperan al equipo clínico, y las pruebas en teléfonos reales.
+Incluye también lo preparado en noviembre, que sigue.
+
+## Preparado el 11 de noviembre de 2026
 
 ### Lo que se puede probar
 

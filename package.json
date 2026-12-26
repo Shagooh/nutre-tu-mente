@@ -1,6 +1,6 @@
 {
   "name": "nutrimind-app",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "main": "index.js",
   "dependencies": {
     "@expo/metro-runtime": "~57.0.16",
