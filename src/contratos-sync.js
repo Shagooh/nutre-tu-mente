@@ -1,3 +1,4 @@
+import { normalizarPreferencias } from './preferencias';
 import { tratoValido } from './trato-personal';
 
 export const conflicto = (code = 'sync/conflict') => Object.assign(new Error(code), { code });
@@ -9,7 +10,8 @@ export function canonico(value) {
 export const iguales = (a, b) => canonico(a) === canonico(b);
 
 // Fusionar tres versiones por campo, nunca decidir por reloj del teléfono.
-export function fusionarPerfil(base, local, remoto) {
+export function fusionarPerfil(baseOriginal, localOriginal, remotoOriginal) {
+  const [base, local, remoto] = [baseOriginal, localOriginal, remotoOriginal].map(normalizarPreferencias);
   if (!remoto) return local;
   if (!base) {
     if (iguales(local, remoto)) return local;

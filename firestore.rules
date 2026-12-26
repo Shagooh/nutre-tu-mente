@@ -59,12 +59,18 @@ service cloud.firestore {
     }
     function checkinEmocional(d) {
       return d.schemaVersion == 2
-        && d.keys().hasOnly(['id', 'fecha', 'hora', 'emocion', 'intensidad', 'necesidad', 'cuidado', 'actualizado', 'generacion', 'confirmadoEn', 'schemaVersion', 'diaBosque', 'instante'])
+        && d.keys().hasOnly(['id', 'fecha', 'hora', 'emocion', 'intensidad', 'necesidad', 'necesidadTexto', 'cuidado', 'actualizado', 'generacion', 'confirmadoEn', 'schemaVersion', 'diaBosque', 'instante'])
         && d.id is string && d.id.matches('^[A-Za-z0-9_-]{1,128}$')
         && d.emocion in ['tranquila', 'contenta', 'cansada', 'ansiosa', 'estresada', 'triste', 'enojada', 'aburrida', 'sola', 'no-se']
         && d.intensidad is int && d.intensidad >= 1 && d.intensidad <= 3
-        && d.necesidad in ['descansar', 'hablar', 'moverme', 'comer', 'momento', 'limite', 'no-se']
+        && d.necesidad in ['descansar', 'hablar', 'moverme', 'comer', 'momento', 'limite', 'no-se', 'otro']
+        && (!('necesidadTexto' in d) || (d.necesidad == 'otro' && texto(d.necesidadTexto, 280)
+          && d.necesidadTexto.size() > 0 && d.necesidadTexto == d.necesidadTexto.trim()))
         && 'hora' in d && 'instante' in d;
+    }
+    function listaOpcional(p, key, opciones, max) {
+      return !(key in p) || (p[key] is list && p[key].size() >= 1 && p[key].size() <= max
+        && p[key].hasOnly(opciones) && p[key].toSet().size() == p[key].size());
     }
     function esAhora(d) {
       // Obliga a usar la hora del servidor (serverTimestamp), no una fecha inventada.
@@ -119,7 +125,10 @@ service cloud.firestore {
         && request.resource.data.revision is int && request.resource.data.revision >= 1
         && ((!exists(/databases/$(database)/documents/users/$(uid)) || !('revision' in resource.data)) || request.resource.data.revision == resource.data.revision + 1)
         && request.resource.data.perfil is map
-        && request.resource.data.perfil.keys().hasOnly(['nombre', 'objetivo', 'momento', 'estilo', 'flor', 'recordatorios', 'consentimiento', 'creado', 'trato'])
+        && request.resource.data.perfil.keys().hasOnly(['nombre', 'objetivo', 'momento', 'estilo', 'flor', 'recordatorios', 'consentimiento', 'creado', 'trato', 'momentos', 'estilos', 'avisoRegreso'])
+        && listaOpcional(request.resource.data.perfil, 'momentos', ['manana', 'mediodia', 'tarde', 'noche'], 4)
+        && listaOpcional(request.resource.data.perfil, 'estilos', ['motivacional', 'autocuidado', 'afirmaciones'], 2)
+        && (!('avisoRegreso' in request.resource.data.perfil) || request.resource.data.perfil.avisoRegreso is bool)
         && (!('trato' in request.resource.data.perfil) || request.resource.data.perfil.trato in ['masculino', 'femenino', 'neutro'])
         && (!exists(/databases/$(database)/documents/users/$(uid)) || !('trato' in resource.data.perfil) || 'trato' in request.resource.data.perfil)
         && texto(request.resource.data.perfil.nombre, 60)

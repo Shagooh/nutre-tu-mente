@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../components/Letra';
 import { Boton, Chip, Pantalla, Subtitulo, Tarjeta, Texto, Titulo } from '../components/ui';
 import { ESTILOS, FLORES, SLOTS } from '../content';
+import { cambioDeEstilo, estilosDe } from '../preferencias';
 import { horaTexto } from '../logic';
 import { color } from '../theme';
 import BellotaRoble from '../components/BellotaRoble';
@@ -122,7 +123,7 @@ export default function Ajustes({
         <Subtitulo>Estilo de frases</Subtitulo>
         <View style={s.chips}>
           {ESTILOS.map((e) => (
-            <Chip key={e.id} texto={e.texto} activo={perfil.estilo === e.id} onPress={() => onCambiarPerfil({ estilo: e.id })} />
+            <Chip key={e.id} texto={e.texto} activo={estilosDe(perfil).includes(e.id)} onPress={() => onCambiarPerfil(cambioDeEstilo(perfil, e.id))} />
           ))}
         </View>
       </Tarjeta>

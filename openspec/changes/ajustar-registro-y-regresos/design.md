@@ -46,5 +46,4 @@ Vuelta atrás: retirar la entrega B y mantener A y las reglas. No volver a una v
 - [EQUIPO CLÍNICO] ¿Qué texto lleva el aviso semanal? Recomendado: "Cuando quieras, aquí estoy."
 - [EQUIPO CLÍNICO] ¿Aprueban mostrar solo la validación al elegir "Otro"?
 - [EQUIPO CLÍNICO] ¿Hace falta un acceso a ayuda junto al texto libre?
-- [PRODUCTO] El documento de octubre propone el aviso "Volver sin culpa" a los 3 días y la nota de noviembre, a la semana. Se propone solo el de la semana. ¿Se confirma?
-- [PRODUCTO] ¿El mensaje de regreso va como tarjeta en Inicio o como pantalla previa? Recomendado: tarjeta.
+- Resuelta el 25-12-2026 (producto): un solo aviso, a la semana, y el mensaje de regreso como tarjeta en Inicio.

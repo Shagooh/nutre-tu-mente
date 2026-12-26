@@ -12,6 +12,7 @@ import Planta from '../components/Planta';
 import { Boton, Fila, Subtitulo, Tarjeta, Texto, Titulo } from '../components/ui';
 import { LECCIONES, OBJETIVOS } from '../content';
 import { cuestasUltimaSemana, fraseDelDia, puntos, saludo } from '../logic';
+import { estilosDe } from '../preferencias';
 import { color } from '../theme';
 
 const SOLAPE = 28; // Lo que la hoja clara sube sobre la bienvenida.
@@ -42,7 +43,7 @@ export default function Hoy({ datos, vuelve, nubeActiva, usuario, onCerrarVuelve
         <View style={[s.bienvenida, { paddingTop: top + 12 }]}>
           <LogoAmia size={72} style={s.logo} />
           <Titulo style={s.saludo}>{saludo()}, {perfil.nombre}</Titulo>
-          <Texto suave>“{fraseDelDia(perfil.estilo)}”</Texto>
+          <Texto suave>“{fraseDelDia(estilosDe(perfil))}”</Texto>
 
           {vuelve ? (
             <Tarjeta style={s.vuelve}>
