@@ -20,11 +20,11 @@ Al tocar un día, el sistema SHALL mostrar la fecha en palabras, emoción, inten
 - **THEN** lee "24 de diciembre" con los datos de ese registro
 
 ### Requirement: Resumen y leyenda
-Mi bosque SHALL mostrar las tres emociones más frecuentes del mes y una leyenda plegada con el nombre, color e icono de cada emoción. Inicio y Progreso SHALL mostrar el árbol sin la leyenda completa y con acceso a Mi bosque.
+Mi bosque SHALL mostrar las tres emociones más frecuentes del mes y una leyenda siempre visible con el nombre, color e icono de cada emoción. Inicio y Progreso SHALL mostrar el árbol sin la leyenda completa y con acceso a Mi bosque.
 
-#### Scenario: Abrir la leyenda
-- **WHEN** toca "Ver leyenda de colores e iconos"
-- **THEN** ve las diez emociones con su nombre, color e icono
+#### Scenario: Consultar la leyenda
+- **WHEN** recorre Mi bosque
+- **THEN** encuentra, sin abrir nada, las diez emociones con su nombre, color e icono
 
 #### Scenario: Abrir Inicio o Progreso
 - **WHEN** abre Inicio o Progreso con días registrados

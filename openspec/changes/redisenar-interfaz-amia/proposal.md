@@ -1,16 +1,19 @@
 # Proposal
 
 ## Why
-La interfaz actual no refleja la marca Amía y reparte la atención entre demasiados elementos. Con 14 días registrados y una pantalla de 390 × 844, "Me está costando" empieza en el píxel 903: la función más importante queda fuera de la primera vista. La responsable del producto pidió una interfaz actual, profesional y minimalista, vio las maquetas, eligió la gama de colores y dio su visto bueno a la dirección visual.
+La interfaz actual no refleja la marca Amía y reparte la atención entre demasiados elementos. Con 14 días registrados y una pantalla de 390 × 844, "Me está costando" empieza en el píxel 903: la función más importante queda fuera de la primera vista. La responsable del producto pidió una interfaz actual, profesional y minimalista, vio las maquetas, eligió la gama de colores y dio su visto bueno a la dirección visual. El documento de contenido con la actualización del 26-11-2026 pide además nuevos colores, botones "flotando", una estética menos plana y Herramientas a pantalla completa.
 
 ## What Changes
 - Gama Linen #F7F5F2, Sky #D2DDE7, Berry #D5A0A8, Sunrise #EE9F80 y Watermelon #E37E7F, con texto carbón #38373C. Sustituye al verde, crema y terracota.
 - DM Serif Display para títulos y preguntas; DM Sans para el resto.
 - Iconos de trazo propios en SVG en lugar de emojis en pestañas, emociones y bosque.
-- Inicio reordenado: saludo, frase, "Me está costando" circular con el abrazo de Amía, check-in, Mi bosque, pausa y lección.
-- Check-in en tres pasos con las mismas preguntas, opciones y datos guardados.
-- Mi bosque con el árbol primero, solo días registrados, fechas en palabras y leyenda plegada.
-- Mismo estilo en Herramientas, Aprende, Perfil, Progreso, Me está costando, Respira, Cuenta y bienvenida, sin cambiar su recorrido.
+- Controles flotantes: color pleno, esquinas redondas y sombra suave.
+- Inicio reordenado: saludo, frase, "Me está costando" circular con el abrazo de Amía, check-in, Mi bosque, pausa y lección. Al deslizar, "Me está costando" sigue visible como botón flotante.
+- Herramientas a pantalla completa con tarjetas grandes.
+- Check-in en los tres pasos de la sección 8, con las mismas preguntas, opciones y datos guardados. El tercero muestra la respuesta de cuidado y el texto opcional.
+- Mi bosque con el árbol primero, solo días registrados, fechas en palabras y leyenda siempre visible.
+- Confirmación de borrado con el texto entregado el 26-11-2026.
+- Mismo estilo en Aprende, Perfil, Progreso, Me está costando, Respira, Cuenta y bienvenida, sin cambiar su recorrido.
 
 ## Capabilities
 ### New Capabilities
@@ -29,4 +32,6 @@ Principios de la constitución: 1, 2 y 8 (sin rachas, huecos ni metas), 5 (conte
 
 **Requiere visto bueno de marca:** el dibujo del abrazo, que reinterpreta el símbolo del logo.
 
-Fuera de alcance: textos clínicos, colores de emociones, nuevas especies, modo oscuro, funciones nuevas, cambio del logo, versión y publicación.
+**Diferencia con el documento por confirmar:** la sección 7 coloca el árbol antes que los botones; aquí "Me está costando" va primero para que se vea al abrir.
+
+Fuera de alcance: opción "Otro", varios momentos, varios estilos de frases, enlace por hambre emocional y aviso semanal, que cambian datos o comportamiento y van en su propia propuesta (ver `docs/PLAN-V1-NOVIEMBRE.md`); textos clínicos, colores de emociones, nuevas especies, modo oscuro, funciones nuevas, cambio del logo, versión y publicación.
