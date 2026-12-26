@@ -2,7 +2,7 @@ import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { color } from '../theme';
 
-const TRAZOS = {
+export const TRAZOS = {
   casa: 'M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5Z',
   corazon: 'M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20Z',
   libro: 'M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Zm0 0v13',
@@ -17,6 +17,7 @@ const TRAZOS = {
   nube: 'M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5 1.5A3.3 3.3 0 0 1 17 18Z',
   dos: 'M8.5 5a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6M16 7a2.3 2.3 0 1 0 0 4.6A2.3 2.3 0 0 0 16 7M3 19.5c0-3.5 2.3-6 5.5-6s5.5 2.5 5.5 6M15.5 14.5c3 0 5 2 5 5',
   duda: 'M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 18v.01',
+  arbol: 'M12 21v-8M12 16l3-3M12 3a5 5 0 0 1 4.5 7A4 4 0 0 1 13 16h-2a4 4 0 0 1-3.5-6A5 5 0 0 1 12 3Z',
   avanzar: 'M9 5l7 7-7 7',
 };
 

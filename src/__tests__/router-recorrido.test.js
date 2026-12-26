@@ -105,8 +105,8 @@ test('Inicio → Mi bosque → hoja → respiración vuelve al mismo mes y detal
   fireEvent.press(screen.getByText('Mi bosque'));
   expect(screen).toHavePathname('/bosque');
   expect(screen.getByText('Este mes aún no tiene registros.')).toBeTruthy();
-  fireEvent.press(screen.getByText('2026-11'));
-  const hoja = () => screen.getByRole('button', { name: /2026-11-30 · Con ansiedad/ });
+  fireEvent.press(screen.getByText('Noviembre 2026'));
+  const hoja = () => screen.getByRole('button', { name: /30 de noviembre · Con ansiedad/ });
   expect(hoja().props.accessibilityState.expanded).toBe(false);
   fireEvent.press(hoja());
   expect(hoja().props.accessibilityState).toMatchObject({ selected: true, expanded: true });
@@ -117,11 +117,11 @@ test('Inicio → Mi bosque → hoja → respiración vuelve al mismo mes y detal
   expect(screen).toHavePathname('/respira');
   act(() => router.back());
   expect(screen).toHavePathname('/bosque');
-  expect(screen.getByText('Registro de 2026-11-30')).toBeTruthy();
+  expect(screen.getByText('30 de noviembre')).toBeTruthy();
   expect(hoja().props.accessibilityState.expanded).toBe(true);
   expect(mockActualizar).not.toHaveBeenCalled();
   fireEvent.press(hoja());
-  expect(screen.queryByText('Registro de 2026-11-30')).toBeNull();
+  expect(screen.queryByText('30 de noviembre')).toBeNull();
   fireEvent.press(screen.getByText('Volver'));
   expect(screen).toHavePathname('/');
 });
@@ -135,21 +135,21 @@ test('Mi bosque conserva meses al reabrir, resume tres emociones ganadoras y sep
     emocional('2026-12-31', 'sola', { id: 'registro-empate', instante: '2026-12-31T13:00:00.000Z' }),
   ];
   renderRouter(rutas, { initialUrl: '/bosque' });
-  fireEvent.press(screen.getByText('2026-12'));
-  expect(screen.getByText('☀️ Con alegría · 2 días')).toBeTruthy();
-  expect(screen.getByText('💧 Triste · 2 días')).toBeTruthy();
-  expect(screen.getByText('🌀 Con ansiedad · 1 día')).toBeTruthy();
-  expect(screen.queryByText('🫂 Con soledad · 1 día')).toBeNull();
-  expect(screen.getByLabelText('Roble · 2026-12 · 6 días registrados')).toBeTruthy();
-  fireEvent.press(screen.getByRole('button', { name: /2026-12-31 · Con soledad/ }));
+  fireEvent.press(screen.getByText('Diciembre 2026'));
+  expect(screen.getByText('Con alegría · 2 días')).toBeTruthy();
+  expect(screen.getByText('Triste · 2 días')).toBeTruthy();
+  expect(screen.getByText('Con ansiedad · 1 día')).toBeTruthy();
+  expect(screen.queryByText('Con soledad · 1 día')).toBeNull();
+  expect(screen.getByLabelText('Roble · Diciembre 2026 · 6 días registrados')).toBeTruthy();
+  fireEvent.press(screen.getByRole('button', { name: /31 de diciembre · Con soledad/ }));
   expect(screen.getByText('Emoción: Con soledad · Intensidad: mucho')).toBeTruthy();
-  fireEvent.press(screen.getByRole('button', { name: /2026-12-30 · Con ansiedad/ }));
-  expect(screen.getByText('Registro de 2026-12-30')).toBeTruthy();
-  expect(screen.queryByText('Registro de 2026-12-31')).toBeNull();
+  fireEvent.press(screen.getByRole('button', { name: /30 de diciembre · Con ansiedad/ }));
+  expect(screen.getByText('30 de diciembre')).toBeTruthy();
+  expect(screen.queryByText('31 de diciembre')).toBeNull();
   act(() => router.replace('/'));
   fireEvent.press(screen.getByText('Mi bosque'));
-  fireEvent.press(screen.getByText('2026-12'));
-  expect(screen.getByLabelText('Roble · 2026-12 · 6 días registrados')).toBeTruthy();
+  fireEvent.press(screen.getByText('Diciembre 2026'));
+  expect(screen.getByLabelText('Roble · Diciembre 2026 · 6 días registrados')).toBeTruthy();
   expect(mockDatos.checkins).toHaveLength(7);
 });
 
@@ -157,7 +157,7 @@ test('hoja histórica conserva ánimo y cuidado sin atribuirle emoción, intensi
   jest.spyOn(relojBosque, 'hoy').mockReturnValue('2026-11-14');
   mockDatos.checkins = [{ schemaVersion: 1, id: 'historico', fecha: '2026-11-13', diaBosque: '2026-11-13', animo: 2, necesidades: ['descanso'], cuidado: 'Cuidado histórico' }];
   renderRouter(rutas, { initialUrl: '/bosque' });
-  fireEvent.press(screen.getByRole('button', { name: /2026-11-13 · Registro histórico/ }));
+  fireEvent.press(screen.getByRole('button', { name: /13 de noviembre · Registro histórico/ }));
   expect(screen.getByText(/Ánimo original: 2/)).toBeTruthy();
   expect(screen.getByText('Cuidado que escribiste: Cuidado histórico')).toBeTruthy();
   expect(screen.queryByText(/Intensidad:/)).toBeNull();
@@ -168,14 +168,14 @@ test('el cuidado de una hoja aplica apoyo mucho sin anunciar la secuencia o el a
   jest.spyOn(relojBosque, 'hoy').mockReturnValue('2026-11-14');
   mockDatos.checkins = [emocional('2026-11-13', 'ansiosa', { necesidad: 'comer' })];
   renderRouter(rutas, { initialUrl: '/bosque' });
-  fireEvent.press(screen.getByRole('button', { name: /2026-11-13 · Con ansiedad/ }));
+  fireEvent.press(screen.getByRole('button', { name: /13 de noviembre · Con ansiedad/ }));
   expect(screen.queryByText('Respira 1 minuto')).toBeNull();
   expect(screen.queryByText(/Primero respiremos/)).toBeNull();
   expect(screen.queryByText(/audio de relajación/)).toBeNull();
   fireEvent.press(screen.getByText('Me está costando'));
   expect(screen).toHavePathname('/me-esta-costando');
   act(() => router.back());
-  expect(screen.getByText('Registro de 2026-11-13')).toBeTruthy();
+  expect(screen.getByText('13 de noviembre')).toBeTruthy();
 });
 
 test('Mi bosque exige perfil y bloquea consultas durante un borrado pendiente', () => {
@@ -196,11 +196,11 @@ test('cambiar de almacenamiento descarta el mes y la hoja de la cuenta anterior'
   jest.spyOn(relojBosque, 'hoy').mockReturnValue('2026-12-01');
   mockDatos.checkins = [emocional('2026-11-30')];
   renderRouter(rutas, { initialUrl: '/bosque' });
-  fireEvent.press(screen.getByText('2026-11'));
-  fireEvent.press(screen.getByRole('button', { name: /2026-11-30 · Con ansiedad/ }));
+  fireEvent.press(screen.getByText('Noviembre 2026'));
+  fireEvent.press(screen.getByRole('button', { name: /30 de noviembre · Con ansiedad/ }));
   act(() => mockSetDatos({ ...mockDatos, bosqueId: 'otro-bosque', checkins: [] }));
-  expect(screen.queryByText('2026-11')).toBeNull();
-  expect(screen.queryByText('Registro de 2026-11-30')).toBeNull();
+  expect(screen.queryByText('Noviembre 2026')).toBeNull();
+  expect(screen.queryByText('30 de noviembre')).toBeNull();
   expect(screen.queryByText(/Mi cuidado de ese día/)).toBeNull();
   expect(screen.getByText('Este mes aún no tiene registros.')).toBeTruthy();
 });
