@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
+import { Text } from '../components/Letra';
 import Respiracion from '../components/Respiracion';
 import { Boton, Pantalla, Texto, Titulo } from '../components/ui';
 import { color } from '../theme';
@@ -25,5 +26,5 @@ export default function Pausa({ onCerrar }) {
 }
 
 const s = StyleSheet.create({
-  volver: { color: color.primario, fontSize: 16, fontWeight: '600' },
+  volver: { color: color.texto, fontSize: 16, fontWeight: '600' },
 });

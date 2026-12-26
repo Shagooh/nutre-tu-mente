@@ -1,5 +1,6 @@
 import { Link } from 'expo-router';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from './Letra';
 import { useEstadoApp } from '../estado-app';
 import { Boton } from './ui';
 

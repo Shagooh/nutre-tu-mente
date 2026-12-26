@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text, TextInput } from '../components/Letra';
 import SelectorTrato from '../components/SelectorTrato';
 import { useTrato } from '../useTrato';
 import BellotaRoble from '../components/BellotaRoble';
@@ -9,6 +10,7 @@ import { Barra, Boton, Escala, Opcion, Pantalla, Tarjeta, Texto, Titulo } from '
 import { ESTILOS, MOMENTOS, OBJETIVOS, SLOTS } from '../content';
 import { BIENVENIDA } from '../content/bienvenida';
 import { fraseDelDia, horaTexto, hoyISO } from '../logic';
+import { TITULO } from '../letra';
 import { color } from '../theme';
 
 const TOTAL = 10;
@@ -108,7 +110,7 @@ export default function Onboarding({ onTerminar, onTerminarRevision, nubeActiva,
         <Texto suave style={{ marginBottom: 18 }}>
           Esta app acompaña, no reemplaza la atención profesional.
         </Texto>
-        <Tarjeta tono="acento">
+        <Tarjeta tono="cielo">
           <Texto style={{ fontWeight: '600', marginBottom: 6 }}>Antes de empezar</Texto>
           <Texto>
             Esta app no reemplaza la atención de un profesional, no diagnostica ni trata trastornos de la conducta
@@ -214,7 +216,7 @@ export default function Onboarding({ onTerminar, onTerminarRevision, nubeActiva,
   } else if (paso === 8) {
     contenido = (
       <>
-        <Texto suave style={s.contador}>TU ÁRBOL</Texto>
+        <Texto suave style={s.contador}>Tu árbol</Texto>
         <Titulo>Todo empieza con una bellota</Titulo>
         <Texto suave style={{ marginTop: 8, marginBottom: 20 }}>Por ahora, tu árbol será un roble.</Texto>
         <View accessible accessibilityRole="radio" accessibilityLabel="Roble, única especie disponible" accessibilityState={{ checked: true }} style={s.roble}>
@@ -254,7 +256,7 @@ export default function Onboarding({ onTerminar, onTerminarRevision, nubeActiva,
         <View style={{ marginBottom: 20 }}>
           <Barra paso={enBienvenida ? intro + 1 : paso + 1} total={enBienvenida ? BIENVENIDA.pantallas.length : TOTAL} />
         </View>
-        <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
+        <ScrollView ref={scroll} style={s.lista} contentContainerStyle={s.listaContenido} keyboardShouldPersistTaps="handled">
           {contenido}
         </ScrollView>
         {error ? <Text accessibilityRole="alert" style={s.error}>{error}</Text> : null}
@@ -278,18 +280,21 @@ export default function Onboarding({ onTerminar, onTerminarRevision, nubeActiva,
 
 const s = StyleSheet.create({
   pantalla: { flex: 1, paddingBottom: 12 },
-  semilla: { alignSelf: 'center', backgroundColor: color.primarioClaro, borderRadius: 140, marginVertical: 18 },
-  contador: { color: color.primario, fontSize: 13, letterSpacing: 1, marginBottom: 12 },
+  // Llega al borde de la pantalla para no recortar las sombras.
+  lista: { flex: 1, marginHorizontal: -24 },
+  listaContenido: { paddingHorizontal: 24, paddingBottom: 24 },
+  semilla: { alignSelf: 'center', backgroundColor: color.seleccion, borderRadius: 140, marginVertical: 18 },
+  contador: { color: color.suave, fontSize: 14, marginBottom: 12 },
   borrador: { fontSize: 13, lineHeight: 20, marginTop: 20 },
-  error: { color: '#A33A2A', fontSize: 15, marginTop: 8 },
-  roble: { padding: 20, borderRadius: 24, borderWidth: 2, borderColor: color.primario, backgroundColor: color.primarioClaro, alignItems: 'center' },
-  seleccion: { color: color.primario, fontWeight: '600', fontSize: 14, alignSelf: 'flex-end' },
-  robleNombre: { color: color.texto, fontWeight: '700', fontSize: 24, marginBottom: 8 },
+  error: { color: color.error, fontSize: 15, marginTop: 8 },
+  roble: { padding: 20, borderRadius: 24, borderWidth: 2, borderColor: color.texto, backgroundColor: color.seleccion, alignItems: 'center' },
+  seleccion: { color: color.texto, fontWeight: '600', fontSize: 14, alignSelf: 'flex-end' },
+  robleNombre: { color: color.texto, fontFamily: TITULO, fontWeight: '700', fontSize: 26, marginBottom: 8 },
   input: {
     backgroundColor: color.tarjeta,
     borderWidth: 1.5,
-    borderColor: color.borde,
-    borderRadius: 14,
+    borderColor: color.contorno,
+    borderRadius: 20,
     paddingHorizontal: 16,
     paddingVertical: 14,
     fontSize: 18,
@@ -301,11 +306,11 @@ const s = StyleSheet.create({
     height: 28,
     borderRadius: 8,
     borderWidth: 2,
-    borderColor: color.primario,
+    borderColor: color.texto,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  cajaOn: { backgroundColor: color.primario },
-  tic: { color: color.blanco, fontWeight: '700' },
+  cajaOn: { backgroundColor: color.texto },
+  tic: { color: color.tarjeta, fontWeight: '700' },
   consTexto: { flex: 1, fontSize: 15, color: color.texto },
 });

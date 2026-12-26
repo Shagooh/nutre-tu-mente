@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, StyleSheet, View } from 'react-native';
+import { Text } from './Letra';
 import { color } from '../theme';
 import { etapaPlanta } from '../logic';
 import RobleMensual from './RobleMensual';
@@ -49,6 +50,6 @@ function PlantaHistorica({ flor, pts, grande }) {
 
 const s = StyleSheet.create({
   caja: { alignItems: 'center', marginVertical: 6 },
-  suelo: { backgroundColor: color.primarioClaro, alignItems: 'center', justifyContent: 'center' },
+  suelo: { backgroundColor: color.seleccion, alignItems: 'center', justifyContent: 'center' },
   nombre: { marginTop: 8, color: color.suave, fontSize: 14 },
 });

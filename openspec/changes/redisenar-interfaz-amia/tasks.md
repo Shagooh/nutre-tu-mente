@@ -3,14 +3,14 @@
 Cada tarea técnica dura como máximo dos horas. No empezar antes de aprobar esta propuesta.
 
 ## 1. Base visual (primer Pull Request)
-- [ ] 1.1 Leer la documentación de Expo SDK 57 sobre fuentes, instalar con `npx expo install expo-font` y cargar las dos fuentes con respaldo del sistema; probar carga y fallo.
-- [ ] 1.2 Definir colores por función en `src/theme.js` y probar automáticamente los contrastes de texto; definir la sombra de los controles flotantes en iOS, Android y web.
-- [ ] 1.3 Crear `Icono` y sustituir los emojis de las pestañas, con etiqueta accesible.
-- [ ] 1.4 Adaptar botones, tarjetas, opciones, escala y textos de `ui.js`.
-- [ ] 1.5 Aplicar la base a Aprende, Perfil y Cuenta, y usar el texto de borrado del 26-11-2026 conservando el aviso de cierre de sesión.
-- [ ] 1.6 Aplicar la base a Me está costando, Respira y bienvenida sin cambiar pasos ni textos.
-- [ ] 1.7 Rehacer Herramientas a pantalla completa solo con herramientas disponibles.
-- [ ] 1.8 Ejecutar lint, typecheck y `npm test`.
+- [x] 1.1 Leer la documentación de Expo SDK 57 sobre fuentes, instalar con `npx expo install expo-font` y cargar las dos fuentes con respaldo del sistema; probar carga y fallo.
+- [x] 1.2 Definir colores por función en `src/theme.js` y probar automáticamente los contrastes de texto; definir la sombra de los controles flotantes en iOS, Android y web.
+- [x] 1.3 Crear `Icono` y sustituir los emojis de las pestañas, con etiqueta accesible.
+- [x] 1.4 Adaptar botones, tarjetas, opciones, escala y textos de `ui.js`.
+- [x] 1.5 Aplicar la base a Aprende, Perfil y Cuenta, y usar el texto de borrado del 26-11-2026 conservando el aviso de cierre de sesión.
+- [x] 1.6 Aplicar la base a Me está costando, Respira y bienvenida sin cambiar pasos ni textos.
+- [x] 1.7 Rehacer Herramientas a pantalla completa solo con herramientas disponibles.
+- [x] 1.8 Ejecutar lint, typecheck y `npm test`.
 
 ## 2. Inicio y check-in (segundo Pull Request)
 - [ ] 2.1 [MARCA] Registrar la decisión sobre el abrazo.

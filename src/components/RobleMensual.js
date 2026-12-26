@@ -1,6 +1,7 @@
 import { useTrato } from '../useTrato';
 import { memo, useEffect, useMemo, useState } from 'react';
-import { AppState, Pressable, Text, View } from 'react-native';
+import { AppState, Pressable, View } from 'react-native';
+import { Text } from './Letra';
 import Svg, { G, Path, Ellipse, Text as SvgText } from 'react-native-svg';
 import { Oak } from '../../roble/OakScene';
 import { proyectarRoble } from '../roble-mensual';
@@ -76,7 +77,7 @@ function RobleMensual({ bosqueId, checkins = vacios, grande, archivo = false, on
               accessibilityState={{ expanded: abierto, selected: abierto }}
               accessibilityHint="Muestra el registro de este día debajo del botón."
               onPress={() => setFechaElegida(abierto ? null : h.fecha)}
-              style={{ minHeight: 48, padding: 14, marginVertical: 4, borderRadius: 14, borderWidth: abierto ? 2 : 1, borderColor: color.primario, backgroundColor: color.primarioClaro }}>
+              style={{ minHeight: 48, padding: 14, marginVertical: 4, borderRadius: 14, borderWidth: abierto ? 2 : 1, borderColor: abierto ? color.texto : color.borde, backgroundColor: abierto ? color.seleccion : color.tarjeta }}>
               <Text style={{ color: color.texto, fontSize: 16 }}>{h.fecha} · {e ? e.icono + ' ' + t(e.texto) : 'Registro histórico'}</Text>
               <Text style={{ color: color.texto }}>{h.provisional ? 'Fecha provisional' : 'Fecha confirmada'} · {h.sincronizada ? 'Sincronizado' : 'Solo en este teléfono'}</Text>
             </Pressable>

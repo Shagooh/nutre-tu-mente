@@ -1,5 +1,6 @@
 import { memo } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
+import { Text } from './Letra';
 import Svg, { Ellipse, Path } from 'react-native-svg';
 import { color } from '../theme';
 

@@ -275,3 +275,11 @@ test('abrir una notificación espera el consentimiento y después llega a su her
   act(() => mockSetDatos(completo));
   expect(screen).toHavePathname('/respira');
 });
+
+test.each([['Me está costando', '/me-esta-costando'], ['Pausa de 1 minuto', '/respira'], ['Hacer mi check-in', '/check-in']])(
+  'Herramientas muestra solo lo disponible y %s abre su ruta', (titulo, ruta) => {
+    renderRouter(rutas, { initialUrl: '/herramientas' });
+    expect(screen.queryByText(/hambre|Diario/)).toBeNull();
+    fireEvent.press(screen.getByText(titulo));
+    expect(screen.getPathname()).toBe(ruta);
+  });

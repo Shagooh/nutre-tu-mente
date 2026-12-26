@@ -1,6 +1,7 @@
 import { useTrato } from '../useTrato';
 import { useState } from 'react';
-import { TextInput, View } from 'react-native';
+import { View } from 'react-native';
+import { TextInput } from '../components/Letra';
 import { perfilDiagnostico, seleccionarRespuesta } from '../contrato-incorporacion';
 import { color } from '../theme';
 import { Barra, Boton, Opcion, Pantalla, Texto, Titulo } from '../components/ui';
@@ -86,7 +87,7 @@ export default function RevisionDiagnostico({ onTerminar, tratoInicial = null })
       <Titulo>{mensaje}</Titulo>
       {paso === 'nombre' && <TextInput accessibilityLabel="Apodo ficticio" placeholder="Apodo ficticio"
         maxLength={30} value={nombre} onChangeText={nombrar}
-        style={{ padding: 14, fontSize: 18, color: color.texto, borderWidth: 1, borderColor: color.borde, borderRadius: 12 }} />}
+        style={{ padding: 14, fontSize: 18, color: color.texto, borderWidth: 1, borderColor: color.contorno, borderRadius: 20 }} />}
       <Boton titulo={paso === 'inicio' ? 'Probar con datos ficticios' : 'Continuar'}
         disabled={paso === 'nombre' && !nombre.trim()} onPress={avanzar} />
     </>;

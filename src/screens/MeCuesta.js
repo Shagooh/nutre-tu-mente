@@ -1,6 +1,8 @@
 import { useTrato } from '../useTrato';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../components/Letra';
+import Icono from '../components/Icono';
 import Respiracion from '../components/Respiracion';
 import { Boton, Chip, Escala, Opcion, Pantalla, Tarjeta, Texto, Titulo } from '../components/ui';
 import { NECESIDADES, TIPOS_HAMBRE, TRATOS } from '../content';
@@ -48,13 +50,13 @@ export default function MeCuesta({ onGuardar, onCerrar }) {
   if (apoyo) {
     return (
       <Pantalla edges={['top', 'bottom']}>
-        <Text style={s.hero}>🤍</Text>
+        <Icono nombre="corazon" size={64} grosor={1.4} style={s.hero} />
         <Titulo style={{ textAlign: 'center' }}>Gracias por avisar</Titulo>
         <Texto style={{ marginBottom: 14 }}>
           {t('Lo que sientes importa, y no tienes que pasarlo sola.')}  Si sientes que esto te supera, si los atracones se
           repiten con frecuencia o estás en una crisis emocional, hablar con un profesional puede ayudarte mucho.
         </Texto>
-        <Tarjeta tono="verde">
+        <Tarjeta tono="cielo">
           <Texto>
             Contacta a tu nutricionista o psicóloga/o de confianza. Si estás en peligro o necesitas ayuda urgente,
             llama a los servicios de emergencia de tu país.
@@ -102,7 +104,7 @@ export default function MeCuesta({ onGuardar, onCerrar }) {
           <Opcion key={t.id} titulo={t.titulo} detalle={t.detalle} activo={hambre === t.id} onPress={() => setHambre(t.id)} />
         ))}
         {tipo ? (
-          <Tarjeta tono="verde">
+          <Tarjeta tono="cielo">
             <Texto>{tipo.tip}</Texto>
           </Tarjeta>
         ) : null}
@@ -119,7 +121,7 @@ export default function MeCuesta({ onGuardar, onCerrar }) {
           ))}
         </View>
         {accion ? (
-          <Tarjeta tono="verde">
+          <Tarjeta tono="cielo">
             <Texto style={{ fontWeight: '600', marginBottom: 4 }}>Una pequeña acción</Texto>
             <Texto>{t(accion.accion)}</Texto>
           </Tarjeta>
@@ -151,7 +153,7 @@ export default function MeCuesta({ onGuardar, onCerrar }) {
         <Texto suave style={{ marginBottom: 6 }}>Cualquier respuesta sirve.</Texto>
         <Texto style={s.pregunta}>¿Qué tan en calma te sientes?</Texto>
         <Escala valor={calmaDespues} onCambio={setCalmaDespues} izquierda="Nada en calma" derecha="Muy en calma" />
-        <Tarjeta tono="acento" style={{ marginTop: 20 }}>
+        <Tarjeta tono="cielo" style={{ marginTop: 20 }}>
           <Texto>Pedir un momento para ti ya fue cuidarte. Gracias por quedarte aquí 🤍</Texto>
         </Tarjeta>
       </>
@@ -185,10 +187,10 @@ export default function MeCuesta({ onGuardar, onCerrar }) {
 }
 
 const s = StyleSheet.create({
-  hero: { fontSize: 64, textAlign: 'center', marginTop: 20, marginBottom: 10 },
+  hero: { alignSelf: 'center', marginTop: 20, marginBottom: 10 },
   cabecera: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 14 },
-  volver: { color: color.primario, fontSize: 16, fontWeight: '600' },
-  supera: { color: color.acento, fontSize: 15, fontWeight: '600' },
+  volver: { color: color.texto, fontSize: 16, fontWeight: '600' },
+  supera: { color: color.texto, fontSize: 16, fontWeight: '700', textDecorationLine: 'underline' },
   pregunta: { fontSize: 18, fontWeight: '600', marginTop: 18, marginBottom: 14 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 6 },
 });

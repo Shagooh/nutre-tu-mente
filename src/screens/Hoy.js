@@ -1,10 +1,11 @@
 import { useTrato } from '../useTrato';
-import { Pressable, StyleSheet, Text, useWindowDimensions } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions } from 'react-native';
+import { Text } from '../components/Letra';
 import LogoAmia from '../components/LogoAmia';
 import { relojBosque } from '../reloj-bosque';
 import { diaDelBosque } from '../contrato-bosque';
 import Planta from '../components/Planta';
-import { Boton, Pantalla, Tarjeta, Texto } from '../components/ui';
+import { Boton, Pantalla, Subtitulo, Tarjeta, Texto, Titulo } from '../components/ui';
 import { LECCIONES, OBJETIVOS } from '../content';
 import { cuestasUltimaSemana, fraseDelDia, puntos, saludo } from '../logic';
 import { color } from '../theme';
@@ -24,10 +25,10 @@ export default function Hoy({ datos, vuelve, nubeActiva, usuario, onCerrarVuelve
   return (
     <Pantalla>
       <LogoAmia size={112} />
-      <Text style={s.saludo}>{saludo()}, {perfil.nombre}</Text>
+      <Titulo style={{ marginBottom: 16 }}>{saludo()}, {perfil.nombre}</Titulo>
 
       {vuelve ? (
-        <Tarjeta tono="verde">
+        <Tarjeta tono="cielo">
           <Texto style={{ fontWeight: '600' }}>Qué bueno verte de nuevo 🤍</Texto>
           <Texto suave>Aquí estamos, sin prisa. Tu planta te estuvo esperando.</Texto>
           <Pressable onPress={onCerrarVuelve} accessibilityRole="button">
@@ -37,19 +38,19 @@ export default function Hoy({ datos, vuelve, nubeActiva, usuario, onCerrarVuelve
       ) : null}
 
       <Tarjeta>
-        <Text style={s.etiqueta}>FRASE DEL DÍA</Text>
+        <Subtitulo>Frase del día</Subtitulo>
         <Text style={s.frase}>“{fraseDelDia(perfil.estilo)}”</Text>
       </Tarjeta>
 
       <Planta bosqueId={datos.bosqueId} uid={datos.cuentaUid} checkins={datos.checkins} flor={perfil.flor} pts={perfil.flor === 'roble' ? undefined : puntos(datos)} grande />
       {perfil.flor === 'roble' ? <Boton titulo="Mi bosque" variante="suave" onPress={() => onAbrir('bosque')} /> : null}
 
-      <Boton titulo="Me está costando" variante="acento" onPress={() => onAbrir('cuesta')}
+      <Boton titulo="Me está costando" variante="apoyo" onPress={() => onAbrir('cuesta')}
         style={[s.grande, { width: diametroAyuda, height: diametroAyuda }]} />
       <Texto suave style={s.nota}>{t('Respiramos juntas, sin juicio.')}</Texto>
 
       <Tarjeta style={{ marginTop: 14 }}>
-        <Text style={s.etiqueta}>CHECK-IN</Text>
+        <Subtitulo>Check-in</Subtitulo>
         {hechoHoy ? (
           <>
             <Texto>Hoy ya te escuchaste 🌿 Gracias por detenerte.</Texto>
@@ -67,7 +68,7 @@ export default function Hoy({ datos, vuelve, nubeActiva, usuario, onCerrarVuelve
 
       {sugerida ? (
         <Tarjeta>
-          <Text style={s.etiqueta}>¿QUÉ QUIERES TRABAJAR HOY?</Text>
+          <Subtitulo>¿Qué quieres trabajar hoy?</Subtitulo>
           <Texto style={{ fontWeight: '600' }}>{sugerida.titulo}</Texto>
           <Texto suave style={{ marginBottom: 10 }}>{sugerida.tema} · {sugerida.minutos} min</Texto>
           <Boton titulo="Ver lección" variante="suave" onPress={() => onIrALecciones(sugerida.id)} />
@@ -75,7 +76,7 @@ export default function Hoy({ datos, vuelve, nubeActiva, usuario, onCerrarVuelve
       ) : null}
 
       {muchasVeces ? (
-        <Tarjeta tono="acento">
+        <Tarjeta tono="cielo">
           <Texto style={{ fontWeight: '600' }}>Esta semana ha sido intensa 🤍</Texto>
           <Texto>
             Has usado "Me está costando" varias veces. Hacerlo habla de que te estás cuidando. Si sientes que es
@@ -86,7 +87,7 @@ export default function Hoy({ datos, vuelve, nubeActiva, usuario, onCerrarVuelve
 
       {nubeActiva && !usuario ? (
         <Tarjeta>
-          <Text style={s.etiqueta}>TU PROGRESO</Text>
+          <Subtitulo>Tu progreso</Subtitulo>
           <Texto suave style={{ marginBottom: 10 }}>
             Hoy vive solo en este teléfono. Si quieres, crea una cuenta para no perderlo si lo cambias.
           </Texto>
@@ -100,11 +101,9 @@ export default function Hoy({ datos, vuelve, nubeActiva, usuario, onCerrarVuelve
 }
 
 const s = StyleSheet.create({
-  saludo: { fontSize: 26, fontWeight: '700', color: color.texto, marginBottom: 14 },
-  etiqueta: { fontSize: 12, letterSpacing: 1, color: color.suave, fontWeight: '600', marginBottom: 8 },
-  frase: { fontSize: 20, lineHeight: 28, color: color.texto, fontStyle: 'italic' },
+  frase: { fontSize: 18, lineHeight: 26, color: color.texto },
   grande: { alignSelf: 'center', borderRadius: 999, padding: 24, marginTop: 20 },
   nota: { textAlign: 'center', marginTop: 6, fontSize: 14 },
-  cerrar: { marginTop: 8, color: color.primario, fontWeight: '600', fontSize: 15 },
+  cerrar: { marginTop: 8, color: color.texto, fontWeight: '600', fontSize: 15 },
   aviso: { textAlign: 'center', fontSize: 13, marginTop: 10 },
 });
