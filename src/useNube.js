@@ -11,6 +11,8 @@ import { cancelarRecordatorios } from './notifications';
 
 export function useNube({ datos, actualizar, borrarTodo, leerActual }) {
   const [usuario, setUsuario] = useState(null);
+  // Falso hasta que Firebase responde si hay sesión guardada (tras recargar con F5 tarda un instante).
+  const [sesionLista, setSesionLista] = useState(false);
   const [estadoSync, setEstadoSync] = useState({ estado: 'inactivo', cuando: null });
   const [conflicto, setConflicto] = useState(false);
   const cerca = useRef(crearCercaSesion());
@@ -22,6 +24,7 @@ export function useNube({ datos, actualizar, borrarTodo, leerActual }) {
     cuenta.current = u;
     relojBosque.reiniciar();
     setUsuario(u);
+    setSesionLista(true);
     setEstadoSync({ estado: 'inactivo', cuando: null });
   }), []);
   const cerrarSesion = useCallback(async () => {
@@ -160,5 +163,5 @@ export function useNube({ datos, actualizar, borrarTodo, leerActual }) {
     if (cuenta.current || d.borrado?.tipo !== 'cuenta' || d.borrado.fase !== 'local') throw new Error('sync/session-required');
     await actualizar((actual) => desvincular(actual));
   }, [actualizar, leerActual]);
-  return { usuario, estadoSync, conflicto, sincronizarAhora, cerrarSesion, vincular, usarPerfilNube, recuperarCopiaLocal, borrar: () => eliminar('todo'), eliminarCuenta: (clave) => eliminar('cuenta', clave) };
+  return { usuario, sesionLista, estadoSync, conflicto, sincronizarAhora, cerrarSesion, vincular, usarPerfilNube, recuperarCopiaLocal, borrar: () => eliminar('todo'), eliminarCuenta: (clave) => eliminar('cuenta', clave) };
 }
