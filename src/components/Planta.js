@@ -1,14 +1,30 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 import { Text } from './Letra';
 import { color } from '../theme';
 import { etapaPlanta } from '../logic';
-import RobleMensual from './RobleMensual';
+import { proyectarRoble } from '../roble-mensual';
+import { useHoyBosque } from '../useHoyBosque';
+import ArbolRoble, { etiquetaRoble } from './ArbolRoble';
 
 // La planta crece con el cuidado. Nunca se debilita si un día no entras.
 export default function Planta({ flor, pts, grande, bosqueId, uid, checkins }) {
-  if (flor === 'roble') return <RobleMensual key={bosqueId || uid} bosqueId={bosqueId || uid} checkins={checkins} grande={grande} />;
+  if (flor === 'roble') return <RobleDelMes bosqueId={bosqueId || uid} checkins={checkins} grande={grande} />;
   return <PlantaHistorica flor={flor} pts={pts} grande={grande} />;
+}
+
+const vacios = [];
+// Árbol del mes sin días ni leyenda: el detalle vive en Mi bosque.
+function RobleDelMes({ bosqueId, checkins = vacios, grande }) {
+  const hoy = useHoyBosque();
+  const roble = useMemo(() => proyectarRoble(bosqueId, checkins, hoy), [bosqueId, checkins, hoy]);
+  const etiqueta = etiquetaRoble(roble);
+  return (
+    <View style={s.caja}>
+      <View accessible accessibilityRole="image" accessibilityLabel={etiqueta}><ArbolRoble roble={roble} size={grande ? 260 : 160} /></View>
+      <Text aria-hidden style={s.nombre}>{etiqueta}</Text>
+    </View>
+  );
 }
 
 function PlantaHistorica({ flor, pts, grande }) {

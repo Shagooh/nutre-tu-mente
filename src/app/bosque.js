@@ -14,7 +14,7 @@ export default function BosqueRoute() {
     <Titulo>Mi bosque</Titulo>
     {datos.perfil.flor === 'roble' ? <>
       <Texto suave>Roble de prueba · diseño provisional</Texto>
-      <RobleMensual key={datos.bosqueId} bosqueId={datos.bosqueId} checkins={datos.checkins} grande archivo onAbrirCuidado={(href) => router.push(href)} />
+      <RobleMensual key={datos.bosqueId} bosqueId={datos.bosqueId} checkins={datos.checkins} onAbrirCuidado={(href) => router.push(href)} />
     </> : <>
       <Planta flor={datos.perfil.flor} pts={puntos(datos)} grande />
       <Texto>Tu elección anterior se conserva. El bosque mensual está disponible para el roble de prueba.</Texto>

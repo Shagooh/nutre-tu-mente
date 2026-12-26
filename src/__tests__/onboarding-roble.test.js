@@ -101,6 +101,7 @@ test('Inicio/Progreso no sustituyen roble por girasol y los perfiles históricos
   await act(async () => { tree = create(<Planta flor="roble" pts={999} grande />); });
   expect(texto(tree)).toContain('Bellota de roble, semilla antes del primer check-in');
   expect(texto(tree)).toContain('Roble · Bellota');
+  expect(texto(tree)).not.toContain('Colores e iconos');
   expect(texto(tree)).not.toContain('Girasol');
   await act(async () => tree.update(<Planta flor="rosa" pts={0} />));
   expect(texto(tree)).not.toContain('Bellota de roble, semilla antes del primer check-in');

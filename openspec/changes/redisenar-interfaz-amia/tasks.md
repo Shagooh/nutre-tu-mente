@@ -20,11 +20,11 @@ Cada tarea técnica dura como máximo dos horas. No empezar antes de aprobar est
 - [x] 2.5 Probar vuelta atrás, error de guardado y botón Atrás de Android.
 
 ## 3. Bosque y progreso (tercer Pull Request)
-- [ ] 3.1 Separar árbol, días, resumen y leyenda de `RobleMensual`.
-- [ ] 3.2 Mostrar días registrados, fechas en palabras y detalle con estado de sincronización.
-- [ ] 3.3 Simplificar el árbol en Inicio y Progreso y aplicar la base a Progreso.
+- [x] 3.1 Separar árbol, días, resumen y leyenda de `RobleMensual`.
+- [x] 3.2 Mostrar días registrados, fechas en palabras y detalle con estado de sincronización.
+- [x] 3.3 Simplificar el árbol en Inicio y Progreso y aplicar la base a Progreso.
 
 ## 4. Verificación
-- [ ] 4.1 Ejecutar lint, typecheck, `npm test` y `npx @fission-ai/openspec@1.14.3 validate --all --strict`.
+- [x] 4.1 Ejecutar lint, typecheck, `npm test` y `npx @fission-ai/openspec@1.14.3 validate --all --strict`.
 - [ ] 4.2 Revisar los escenarios a 320 y 390 px y con letra ampliada en web.
 - [ ] 4.3 Revisar en Android y en iPhone con Expo Go; anotar lo que quede pendiente.

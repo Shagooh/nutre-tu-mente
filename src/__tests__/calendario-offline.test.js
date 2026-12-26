@@ -6,7 +6,7 @@ import { prepararDatos } from '../store';
 import { crearPersistencia } from '../persistencia';
 import { proyectarRoble } from '../roble-mensual';
 import RobleMensual from '../components/RobleMensual';
-import { Boton, Chip } from '../components/ui';
+import { Chip } from '../components/ui';
 
 const legacy = (fecha, cambios = {}) => ({ id: fecha, fecha, animo: 3, necesidades: ['comer'], cuidado: 'Mi cuidado', ...cambios });
 
@@ -103,10 +103,9 @@ test('salto horario de Chile no inventa un día ni cambia las capturas anteriore
 test('consulta sin cuenta separa días 30/31, indica provisional y permite revisar meses anteriores', async () => {
   const checkins = ['2026-12-30', '2026-12-31', '2027-01-01'].map((f) => migrarCalendario(legacy(f)));
   let vista;
-  await act(async () => { vista = create(<RobleMensual bosqueId="local" checkins={checkins} grande />); });
-  await act(async () => vista.root.findAllByType(Boton).find((b) => b.props.titulo === 'Ver días de mi árbol').props.onPress());
-  await act(async () => vista.root.findAllByType(Chip).find((c) => c.props.texto === '2026-12').props.onPress());
-  for (const fecha of ['2026-12-30', '2026-12-31']) {
+  await act(async () => { vista = create(<RobleMensual bosqueId="local" checkins={checkins} />); });
+  await act(async () => vista.root.findAllByType(Chip).find((c) => c.props.texto === 'Diciembre 2026').props.onPress());
+  for (const fecha of ['30 de diciembre', '31 de diciembre']) {
     const boton = vista.root.findAllByProps({ accessibilityRole: 'button' }).find((b) => b.props.accessibilityLabel?.startsWith(fecha));
     expect(boton.props.accessibilityLabel).toContain('Fecha provisional');
     await act(async () => boton.props.onPress());

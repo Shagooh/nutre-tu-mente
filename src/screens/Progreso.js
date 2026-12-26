@@ -1,13 +1,14 @@
 import { useTrato } from '../useTrato';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../components/Letra';
+import IconoEmocion from '../components/IconoEmocion';
 import Planta from '../components/Planta';
 import { Boton, Escala, Pantalla, Subtitulo, Tarjeta, Texto, Titulo } from '../components/ui';
 import { cambioCalma, diasDesde, logros, puntos, ultimos7 } from '../logic';
 import { color } from '../theme';
 import { useState } from 'react';
 
-export default function Progreso({ datos, onEspacioMental, onVolver }) {
+export default function Progreso({ datos, onEspacioMental, onVolver, onAbrirBosque }) {
   const t = useTrato(datos.perfil);
   const { perfil } = datos;
   const dias = ultimos7(datos);
@@ -25,6 +26,7 @@ export default function Progreso({ datos, onEspacioMental, onVolver }) {
       <Texto suave style={{ marginBottom: 6 }}>Un recorrido amable, sin números que exigir.</Texto>
 
       <Planta bosqueId={datos.bosqueId} uid={datos.cuentaUid} checkins={datos.checkins} flor={perfil.flor} pts={perfil.flor === 'roble' ? undefined : puntos(datos)} grande />
+      {perfil.flor === 'roble' ? <Boton titulo="Mi bosque" variante="suave" onPress={onAbrirBosque} style={s.bosque} /> : null}
 
       <Tarjeta>
         <Subtitulo>Últimos 7 días · ¿Cómo estuve?</Subtitulo>
@@ -32,7 +34,7 @@ export default function Progreso({ datos, onEspacioMental, onVolver }) {
           {dias.map((d) => (
             <View key={d.fecha} style={s.dia}>
               <View accessible accessibilityLabel={`${d.fecha} · ${t(d.descripcion) || 'Sin registro'}`} style={[s.punto, d.emoji && s.puntoOn]}>
-                <Text style={{ fontSize: 22 }}>{d.emoji || ''}</Text>
+                {d.emocion ? <IconoEmocion id={d.emocion} size={40} /> : <Text style={{ fontSize: 22 }}>{d.emoji || ''}</Text>}
               </View>
               <Text style={s.diaTexto}>{d.etiqueta}</Text>
             </View>
@@ -107,6 +109,7 @@ export default function Progreso({ datos, onEspacioMental, onVolver }) {
 }
 
 const s = StyleSheet.create({
+  bosque: { marginTop: 8, marginBottom: 24 },
   fila: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
   dia: { alignItems: 'center', flex: 1 },
   punto: {

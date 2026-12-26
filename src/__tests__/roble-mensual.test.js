@@ -27,7 +27,7 @@ test('el primer día confirmado sustituye la bellota por el SVG del brote', asyn
   expect(JSON.stringify(vista.toJSON())).toContain('Roble · Bellota');
   await act(async () => vista.update(<Planta flor="roble" uid="A" checkins={[dia('2026-11-01')]} grande />));
   const resultado = JSON.stringify(vista.toJSON());
-  expect(resultado).toContain('Roble · 2026-11 · 1 día registrado');
+  expect(resultado).toContain('Roble · Noviembre 2026 · 1 día registrado');
   expect(resultado).toContain('day-01');
   await act(async () => vista.unmount());
 });

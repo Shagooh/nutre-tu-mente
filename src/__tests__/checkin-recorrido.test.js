@@ -104,10 +104,9 @@ test('la hoja y las tres emociones del mes usan un registro ganador por fecha y 
 test('tocar hoja muestra intensidad, necesidad y cuidado; leyenda y resumen no dependen solo del color', async () => {
   const c = registro();
   let vista;
-  await act(async () => { vista = create(<RobleMensual bosqueId="bosque" checkins={[c]} grande />); });
-  await act(async () => vista.root.findAllByType(Boton).find((b) => b.props.titulo === 'Ver días de mi árbol').props.onPress());
-  await act(async () => vista.root.findAllByType(Chip).find((b) => b.props.texto === '2026-11').props.onPress());
-  await act(async () => vista.root.findAllByProps({ accessibilityRole: 'button' }).find((b) => b.props.accessibilityLabel?.startsWith('2026-11-13')).props.onPress());
+  await act(async () => { vista = create(<RobleMensual bosqueId="bosque" checkins={[c]} />); });
+  await act(async () => vista.root.findAllByType(Chip).find((b) => b.props.texto === 'Noviembre 2026').props.onPress());
+  await act(async () => vista.root.findAllByProps({ accessibilityRole: 'button' }).find((b) => b.props.accessibilityLabel?.startsWith('13 de noviembre')).props.onPress());
   const texto = JSON.stringify(vista.toJSON());
   for (const valor of ['Con ansiedad', 'mucho', 'Comer', 'Mi cuidado', 'Colores e iconos provisionales', 'Emociones de ']) expect(texto).toContain(valor);
   expect(vista.root.findAllByProps({ accessibilityLabel: 'Con ansiedad · Naranjo' }).length).toBeGreaterThan(0);
@@ -120,14 +119,14 @@ test('Mi bosque cambia a semilla al comenzar otro mes y conserva el árbol anter
   let vista;
   try {
     const c = registro({ fecha: '2026-12-31', diaBosque: '2026-12-31', instante: '2026-12-31T12:00:00.000Z' });
-    await act(async () => { vista = create(<RobleMensual bosqueId="bosque" checkins={[c]} archivo />); });
-    expect(vista.root.findAllByProps({ accessibilityLabel: 'Roble · 2026-12 · 1 día registrado' }).length).toBeGreaterThan(0);
+    await act(async () => { vista = create(<RobleMensual bosqueId="bosque" checkins={[c]} />); });
+    expect(vista.root.findAllByProps({ accessibilityLabel: 'Roble · Diciembre 2026 · 1 día registrado' }).length).toBeGreaterThan(0);
     reloj.mockReturnValue('2027-01-01');
     await act(async () => jest.advanceTimersByTime(60000));
     expect(vista.root.findAllByProps({ accessibilityLabel: 'Roble · Bellota' }).length).toBeGreaterThan(0);
     expect(JSON.stringify(vista.toJSON())).toContain('Este mes aún no tiene registros.');
-    await act(async () => vista.root.findAllByType(Chip).find((c) => c.props.texto === '2026-12').props.onPress());
-    expect(vista.root.findAllByProps({ accessibilityLabel: 'Roble · 2026-12 · 1 día registrado' }).length).toBeGreaterThan(0);
+    await act(async () => vista.root.findAllByType(Chip).find((c) => c.props.texto === 'Diciembre 2026').props.onPress());
+    expect(vista.root.findAllByProps({ accessibilityLabel: 'Roble · Diciembre 2026 · 1 día registrado' }).length).toBeGreaterThan(0);
   } finally {
     if (vista) await act(async () => vista.unmount());
     reloj.mockRestore();
