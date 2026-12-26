@@ -2,6 +2,11 @@ import { proyectarRoble } from '../roble-mensual';
 import React from 'react';
 import { act, create } from 'react-test-renderer';
 import Planta from '../components/Planta';
+
+// El roble muestra el mes en curso: "hoy" queda fijo para que las pruebas no caduquen al cambiar de mes.
+beforeEach(() => { jest.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-11-13T12:00Z')); });
+afterEach(() => { jest.restoreAllMocks(); });
+
 const dia = (fecha) => ({ _confirmadoMs: Date.parse(fecha + 'T12:00Z') });
 test('el mes actual no depende del último confirmado y los provisionales suman una sola fecha', () => {
   const lista = [dia('2026-10-31'), dia('2026-11-01'), dia('2026-11-01'), { fecha: '2099-12-10' }];

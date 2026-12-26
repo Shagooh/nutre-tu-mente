@@ -5,6 +5,10 @@ import { EMOCIONES_CHECKIN, NECESIDADES_CHECKIN, RESPUESTAS_ESPECIALES, INVITACI
 import { elegirCheckinDelDia } from '../checkin-diario';
 import { proyectarRoble } from '../roble-mensual';
 
+// El roble muestra el mes en curso: "hoy" queda fijo para que las pruebas no caduquen al cambiar de mes.
+beforeEach(() => { jest.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-11-13T12:00Z')); });
+afterEach(() => { jest.restoreAllMocks(); });
+
 const registro = (cambios = {}) => ({
   id: 'a', emocion: 'ansiosa', intensidad: 3, necesidad: 'comer',
   instante: '2026-11-13T12:00:00.000Z', _confirmadoMs: Date.parse('2026-11-13T12:00Z'),
