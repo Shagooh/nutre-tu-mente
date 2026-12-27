@@ -1,4 +1,4 @@
-# Nutre tu mente
+# Amía
 
 App móvil de Nutrimind, construida con Expo y React Native. Permite registrar cómo te sientes, consultar material de acompañamiento y ver tu árbol mensual. Guarda los datos en el dispositivo y ofrece sincronización opcional con Firebase.
 
