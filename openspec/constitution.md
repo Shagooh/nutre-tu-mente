@@ -1,4 +1,4 @@
-# Principios del proyecto · Nutre tu mente
+# Principios del proyecto · Amía
 
 Estas reglas **no se negocian por funcionalidad**. Toda propuesta, especificación y Pull Request se revisa contra ellas.
 Salen del [Lean Canvas](../docs/lean-canvas.md) (sobre todo de los puntos J, B, L y M). Cambiarlas requiere acuerdo

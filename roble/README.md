@@ -1,6 +1,6 @@
 # Roble emocional
 
-Laboratorio web de desarrollo de Nutre tu mente. Al abrirlo por primera vez aparece un roble adulto con treinta registros ficticios. Puedes probar una corrección sobre esa muestra o crear un árbol desde semilla en un mes vacío.
+Laboratorio web de desarrollo de Amía. Al abrirlo por primera vez aparece un roble adulto con treinta registros ficticios. Puedes probar una corrección sobre esa muestra o crear un árbol desde semilla en un mes vacío.
 
 ## Ejecutar
 

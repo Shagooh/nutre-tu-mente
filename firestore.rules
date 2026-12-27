@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Reglas de seguridad de Nutre tu mente.
+// Reglas de seguridad de Amía.
 //  - Cada persona solo puede leer y escribir SU propia información (users/{su uid}/...).
 //  - Solo se aceptan los campos que la app necesita. Peso, calorías, fotos o medidas
 //    NO pueden guardarse aunque alguien lo intente (regla "hasOnly").

@@ -228,7 +228,7 @@ function App() {
     <>
       <header>
         <div className="brand">
-          <Sprig /> Nutre tu mente
+          <Sprig /> Amía
         </div>
         <nav aria-label="Vista">
           <button

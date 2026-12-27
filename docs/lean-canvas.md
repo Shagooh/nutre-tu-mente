@@ -1,7 +1,7 @@
-# Lean Canvas · Nutrimind — app "Nutre tu mente"
+# Lean Canvas · Nutrimind — app "Amía"
 
 > **Fuente:** documento de trabajo *"Lean Canvas para una consulta de psiconutrición"*, completado por Nutrimind el 07-10-2026.
-> **Estado:** hipótesis a validar con usuarias reales. Nombre de la app: **Nutre tu mente** (provisorio).
+> **Estado:** hipótesis a validar con usuarias reales. Nombre de la app: **Amía** (antes *Nutre tu mente*, nombre provisorio).
 > Este archivo ordena y resume ese documento. Si algo aquí contradice a los equipos clínico y de producto, manda el equipo.
 
 **Frase guía del equipo:** *no estamos ayudando a mujeres a comer mejor; estamos ayudando a mujeres a dejar de vivir en
@@ -132,7 +132,7 @@ Base: una **encuesta inicial corta** con una introducción guiada que explica c�
 
 ## A–D · Idea, tono, quién y cuándo
 
-- **Nombre y tono:** "Nutre tu mente". Habla **de tú**, cálido, cercano, positivo y sin castigos. Mensajes humanos, por
+- **Nombre y tono:** "Amía" (antes "Nutre tu mente"). Habla **de tú**, cálido, cercano, positivo y sin castigos. Mensajes humanos, por
   ejemplo *"Respira, estás en el lugar correcto"*.
 - **Palabras y tonos a evitar:** dieta, prohibido, permitido, "deberías", fuerza de voluntad, compensar, quemar,
   "todo o nada", promesas mágicas, autoridad rígida, imposición y juicios.

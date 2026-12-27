@@ -1,7 +1,7 @@
 schema: spec-driven
 
 context: |
-  Proyecto: "Nutre tu mente", app MÓVIL (Expo / React Native, Android e iOS) de psiconutrición de Nutrimind.
+  Proyecto: "Amía" (antes "Nutre tu mente"), app MÓVIL (Expo / React Native, Android e iOS) de psiconutrición de Nutrimind.
   Acompaña a mujeres que viven en guerra con la comida (ciclo control -> descontrol -> culpa), sobre todo en los
   momentos de desborde. Negocio y alcance: docs/lean-canvas.md.
   Idioma: es. Todos los artefactos se escriben en español.
